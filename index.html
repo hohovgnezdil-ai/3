@@ -1,0 +1,1294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Сети к зачёту</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column. The stage is the "video frame", the dark caption bar under it works as subtitles.
+   Accent colours come from the four twisted-pair colours (orange, green, blue, brown). */
+:root{
+  --bg:#edf1f5; --surface:#ffffff; --surface2:#e2e9f1; --ink:#0d1a2b; --muted:#55657b; --line:#c8d2de;
+  --accent:#d9480f; --on-accent:#ffffff; --accent-soft:#fde8dc; --link:#1c5fd1;
+  --ok:#16794a; --ok-soft:#dcf3e6; --bad:#b42323; --bad-soft:#fbe0e0;
+  --grid:rgba(13,26,43,.055);
+  --c-or:#e07b12; --c-gr:#2a8f49; --c-bl:#2a68d0; --c-br:#8b5a2b;
+  --cw:#f2f2ee; --cgr:#2e9d4f; --cor:#f08c1a; --cbl:#2a6fdb; --cbr:#8b5a2b;
+  --f-head:'IBM Plex Sans Condensed','IBM Plex Sans',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#09131f; --surface:#101e2f; --surface2:#182a40; --ink:#e7eef7; --muted:#93a5bb; --line:#27394f;
+  --accent:#ff8a4c; --on-accent:#1a0c04; --accent-soft:#3a2214; --link:#7fb0ff;
+  --ok:#4fcf8d; --ok-soft:#10301f; --bad:#ff7b7b; --bad-soft:#3a1717; --grid:rgba(255,255,255,.045);
+  --c-or:#ffa24a; --c-gr:#4cc383; --c-bl:#6ea0ff; --c-br:#c08a63; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09131f; --surface:#101e2f; --surface2:#182a40; --ink:#e7eef7; --muted:#93a5bb; --line:#27394f;
+  --accent:#ff8a4c; --on-accent:#1a0c04; --accent-soft:#3a2214; --link:#7fb0ff;
+  --ok:#4fcf8d; --ok-soft:#10301f; --bad:#ff7b7b; --bad-soft:#3a1717; --grid:rgba(255,255,255,.045);
+  --c-or:#ffa24a; --c-gr:#4cc383; --c-bl:#6ea0ff; --c-br:#c08a63; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h2,h3,h4{font-family:var(--f-head);text-wrap:balance}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-top:10px;border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+.brand b{font-family:var(--f-head);font-size:1.2rem;font-weight:700}
+.brand span{font:500 .74rem var(--f-mono);color:var(--muted)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab,.btn{font:500 .9rem var(--f-body);padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab:hover,.btn:hover{border-color:var(--accent)}
+.tab[aria-current="true"],.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn[disabled]{opacity:.4;cursor:default}
+.bar{height:3px;background:var(--line)} .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+#toc{max-width:980px;margin:0 auto;padding:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+#toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.92rem}
+#toc a:hover{border-color:var(--accent)} #toc a.cur{border-color:var(--accent);background:var(--accent-soft)}
+#toc a span{font:500 .75rem var(--f-mono);color:var(--muted);min-width:1.6em} #toc a.done::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+main{max-width:980px;margin:20px auto 0}
+
+/* scene */
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shead h2{font-size:clamp(1.55rem,4.6vw,2.2rem);line-height:1.1;margin:0}
+.k{font:500 .75rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stage{position:relative;min-height:320px;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.cap{margin-top:10px;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:8px;font-size:1.05rem;line-height:1.45;min-height:4.4em;display:flex;align-items:center}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.dots{display:flex;gap:5px;flex:1;min-width:90px;justify-content:center;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--accent)} .dots i.cur{transform:scale(1.35)}
+.sec{margin-top:30px} .sec>h3{font-size:1.3rem;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.plus{font:600 .7rem var(--f-mono);background:var(--accent);color:var(--on-accent);padding:2px 7px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pts li{position:relative;padding-left:20px}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+.ab{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ab>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.ab b{font-family:var(--f-mono);color:var(--accent);font-size:1rem}
+.ab em{font-style:normal;font-weight:600;display:block;font-size:.95rem}
+.ab p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+.extra{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.extra p{margin:.4em 0} .extra ul{margin:.4em 0;padding-left:1.2em}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+
+/* reveal engine */
+[data-from]{opacity:0}
+[data-from].on{opacity:1;animation:rise .45s var(--d,0s) both}
+svg [data-from].on{animation:fade .45s both}
+[data-pop]:not(.on){display:none}
+[data-pop].on{animation:pop .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hl{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+svg .hl{outline:none}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--accent)}50%{box-shadow:0 0 0 6px transparent;background:var(--accent-soft)}}
+@keyframes lit{to{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}}
+@keyframes dash{to{stroke-dashoffset:-36}}
+@keyframes flow{to{background-position-x:28px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* intro frame */
+.intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:270px;gap:6px}
+.intro .num{font:700 clamp(4rem,16vw,8rem)/0.9 var(--f-head);color:var(--accent)}
+.intro p{font-size:clamp(1.1rem,2.6vw,1.4rem);max-width:34em;margin:0}
+
+/* shared parts */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.card b{display:block;font-family:var(--f-head);font-size:1.05rem} .card small{display:block;color:var(--muted);font-size:.88rem;line-height:1.4}
+.card .lay{font:500 .7rem var(--f-mono);color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.split>*{min-width:0}
+@media (max-width:720px){.split{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font:500 .85rem var(--f-mono);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--surface)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--surface2);font-weight:600}
+.tbl tr.hl{outline:2px solid var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+.note{background:var(--surface);border:1px dashed var(--muted);border-radius:8px;padding:10px 12px;font-size:.95rem;margin:10px 0 0}
+.note b{color:var(--accent)}
+.bit{display:inline-block;width:1.15em;text-align:center;font-family:var(--f-mono)}
+
+/* scene 1 */
+.lanes{display:grid;gap:14px}
+.lane{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.lane .lname{grid-column:1/-1}
+.lane .lname small{color:var(--muted);margin-left:8px}
+.node{font:600 .85rem var(--f-mono);background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px}
+.track{position:relative;height:34px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.pk{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);opacity:0}
+.pk.f{top:4px} .pk.b{bottom:4px;background:var(--c-bl)}
+@keyframes fw{0%{left:0;opacity:1}100%{left:calc(100% - 10px);opacity:1}}
+@keyframes bw{0%{left:calc(100% - 10px);opacity:1}100%{left:0;opacity:1}}
+@keyframes fwH{0%{left:0;opacity:1}46%{left:calc(100% - 10px);opacity:1}50%,100%{left:calc(100% - 10px);opacity:0}}
+@keyframes bwH{0%,50%{left:calc(100% - 10px);opacity:0}52%{opacity:1}100%{left:0;opacity:1}}
+.lane.simp.hl .pk.f{animation:fw 1.6s linear infinite}
+.lane.half.hl .pk.f{animation:fwH 4s linear infinite} .lane.half.hl .pk.b{animation:bwH 4s linear infinite}
+.lane.full.hl .pk.f{animation:fw 1.6s linear infinite} .lane.full.hl .pk.b{animation:bw 1.6s linear infinite}
+.pipe-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}
+.pipe-row span{font:600 .9rem var(--f-mono)}
+.pipe{border:2px solid var(--ink);border-radius:8px;background:radial-gradient(circle,var(--accent) 3px,transparent 3.5px) 0 0/14px 14px;animation:flow 1s linear infinite}
+.pipe.thin{height:20px} .pipe.wide{height:70px}
+.mtop{border-top:5px solid var(--c-or)}
+
+/* scene 2 */
+.rings{width:100%;max-width:380px;height:auto;margin:0 auto;display:block}
+.rg circle{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.rg.r1 circle{fill:var(--accent-soft)}
+.rg.hl circle{stroke:var(--accent);stroke-width:3.5}
+.rg text{fill:var(--ink);text-anchor:middle;font:600 15px var(--f-mono)} .rg text.s{font:400 11px var(--f-body);fill:var(--muted)}
+.tags{display:grid;gap:10px}
+
+/* scene 3 */
+.layers{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c-bl);border-radius:6px;padding:7px 10px}
+.layer.L1,.layer.L2{border-left-color:var(--c-br)} .layer.L3{border-left-color:var(--c-or)} .layer.L4{border-left-color:var(--c-gr)}
+.layer .ln{font:700 1.3rem var(--f-head);color:var(--muted)}
+.layer .lt b{font-family:var(--f-head);font-size:1.02rem} .layer .lt i{font-style:normal;color:var(--muted);font-size:.8rem;margin-left:4px}
+.layer .lt small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
+.layer .pdu{font:600 .78rem var(--f-mono);background:var(--surface2);border-radius:4px;padding:2px 7px;justify-self:end}
+.layer .mn{grid-column:2/-1;font-size:.82rem;color:var(--muted)} .layer .mn b{color:var(--accent);font-size:1rem}
+.enc{display:grid;gap:10px}
+.erow{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.erow .nm{font:600 .78rem var(--f-mono);color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.segs{display:flex;flex-wrap:nowrap;gap:2px;overflow:hidden;font:500 .78rem var(--f-mono)}
+.sg{padding:6px 8px;border-radius:4px;white-space:nowrap;color:#fff}
+.sg.d{background:var(--c-bl)} .sg.t{background:var(--c-gr)} .sg.i{background:var(--c-or)} .sg.m{background:var(--c-br)} .sg.f{background:var(--c-br);opacity:.75}
+.sg.b{background:var(--ink);color:var(--bg);letter-spacing:.12em}
+
+/* scene 4 */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.2fr);grid-template-rows:auto repeat(7,minmax(40px,auto));gap:6px 0}
+.mh{font:600 .8rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-bottom:4px}
+.oc{grid-column:1;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:6px 10px;font-size:.92rem;display:flex;gap:8px;align-items:center}
+.oc span{font:700 .95rem var(--f-mono);color:var(--muted)}
+.tc{grid-column:3;background:var(--surface);border:1px solid var(--line);border-right:6px solid var(--c);border-radius:6px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;margin-left:6px}
+.tc b{font-family:var(--f-head);font-size:1.05rem} .tc small{color:var(--muted);font-size:.85rem}
+.pro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+
+/* scene 5 */
+.bus{position:relative;height:150px;margin:6px 0 4px}
+.bus .wire{position:absolute;left:3%;right:3%;top:98px;height:8px;background:var(--ink);border-radius:4px}
+.bus .h{position:absolute;top:20px;width:64px;text-align:center;font:600 .85rem var(--f-mono);background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:8px 0}
+.bus .h::after{content:"";position:absolute;left:50%;top:100%;height:48px;border-left:2px solid var(--ink)}
+.bus .m{position:absolute;top:92px;width:20px;height:20px;border-radius:50%;background:var(--accent);font:700 .65rem/20px var(--f-mono);text-align:center;color:var(--on-accent)}
+.bus .m.a{left:12%;animation:ma 2.6s ease-in infinite} .bus .m.c{right:12%;background:var(--c-bl);animation:mc 2.6s ease-in infinite;color:#fff}
+@keyframes ma{0%{left:12%}55%,100%{left:46%}}
+@keyframes mc{0%{right:12%}55%,100%{right:46%}}
+.bus .boom{position:absolute;left:50%;top:80px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--bad);opacity:0;animation:boom 2.6s infinite}
+@keyframes boom{0%,52%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.3)}80%,100%{opacity:0;transform:scale(1.8)}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+.flow .st{font:500 .85rem var(--f-body);border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 10px;animation:lit .35s forwards;animation-delay:calc(var(--i)*.75s);animation-play-state:running}
+.flow .ar{color:var(--muted)}
+.flowt{font:600 .82rem var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* scene 6 */
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.demo{display:grid;grid-template-columns:auto 90px auto;gap:14px;align-items:center;justify-content:center;margin:10px 0}
+.pcs{display:grid;gap:8px}
+.pc{font:600 .9rem var(--f-mono);border:2px solid var(--ink);background:var(--surface);border-radius:6px;padding:8px 16px;text-align:center}
+.pc small{display:block;font:400 .7rem var(--f-body);color:var(--muted)}
+.pc.rx{animation:pulse 1.2s infinite;border-color:var(--accent)}
+.pc.idle{opacity:.45;border-style:dashed}
+.dv{font:700 .9rem var(--f-mono);background:var(--ink);color:var(--bg);border-radius:8px;padding:18px 6px;text-align:center}
+.poe{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px;align-items:center;margin:10px 0}
+.poe .cab{height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--accent) 0 12px,var(--c-bl) 12px 24px);background-size:24px 10px;animation:flow 1s linear infinite}
+
+/* scene 7 */
+.wv{width:100%;height:auto;display:block}
+.wv path{fill:none;stroke-width:3} .wv .p1{stroke:var(--c-or)} .wv .p2{stroke:var(--muted)}
+.wv .noise{stroke:var(--bad);stroke-width:2;stroke-dasharray:4 4}
+.pins{display:flex;gap:6px;flex-wrap:wrap}
+.pinw{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 .72rem var(--f-mono)}
+.pin{width:clamp(30px,8vw,48px);height:74px;border-radius:5px;border:1px solid var(--ink)}
+.pin.wg{background:repeating-linear-gradient(135deg,var(--cw) 0 6px,var(--cgr) 6px 12px)} .pin.g{background:var(--cgr)}
+.pin.wo{background:repeating-linear-gradient(135deg,var(--cw) 0 6px,var(--cor) 6px 12px)} .pin.o{background:var(--cor)}
+.pin.wb{background:repeating-linear-gradient(135deg,var(--cw) 0 6px,var(--cbl) 6px 12px)} .pin.b{background:var(--cbl)}
+.pin.wr{background:repeating-linear-gradient(135deg,var(--cw) 0 6px,var(--cbr) 6px 12px)} .pin.r{background:var(--cbr)}
+.pinw.sw .pin{box-shadow:0 0 0 3px var(--accent)}
+.pinrow h4{margin:10px 0 6px;font-size:1rem}
+
+/* scene 8 */
+.fib{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.fj{fill:#e8b030} .fs{fill:#d8cf9a} .fb{fill:#6f9be0} .fc2{fill:#cfe3ff} .fo{fill:#ffffff}
+.fib circle{stroke:var(--ink);stroke-width:1} .fib g.hl>circle{stroke:var(--accent);stroke-width:4}
+.lblr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:4px 10px;align-items:start;padding:6px 0}
+.lblr i{width:14px;height:14px;border-radius:50%;margin-top:4px;border:1px solid var(--ink)}
+.lblr small{display:block;color:var(--muted);font-size:.86rem}
+.ray{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:10 8;animation:dash 1s linear infinite}
+.tube{fill:var(--surface2);stroke:var(--ink);stroke-width:2}
+.tubec{fill:#cfe3ff;stroke:none}
+.conns{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cn{height:46px;display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.cn i{display:block;background:var(--ink);border-radius:4px;width:30px;height:30px}
+.cn i.rnd{border-radius:50%} .cn i.sm{width:20px;height:20px}
+
+/* scene 9 */
+.oct-row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;font-family:var(--f-mono)}
+.oct{display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:60px}
+.oct b{font-size:1.35rem} .oct small{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+.oct.c1{border-bottom:4px solid var(--c-or)} .oct.c2{border-bottom:4px solid var(--c-bl)}
+.brk{display:flex;gap:6px;margin-top:8px;font-size:.85rem}
+.brk span{flex:1;padding:4px 8px;border-radius:4px;color:#fff;text-align:center}
+.brk .c1{background:var(--c-or)} .brk .c2{background:var(--c-bl)}
+.bits{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--f-mono)}
+.bits .oc4{display:flex;gap:2px}
+.bits .bb{width:1.25em;height:1.7em;line-height:1.7em;text-align:center;border-radius:3px;font-size:.88rem;color:#fff}
+.bits .bb.n{background:var(--c-bl)} .bits .bb.h{background:var(--c-or)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.v6{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono)}
+.v6 span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:1.05rem}
+.v6 span.z{background:var(--accent-soft);border-color:var(--accent)}
+.v6 span.rm{text-decoration:line-through;color:var(--muted)}
+.big{font:600 clamp(1rem,3.8vw,1.5rem) var(--f-mono);word-break:break-all}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.calc label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:3px}
+.calc input{font:500 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.calc .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.calc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:.95rem}
+.calc dt{color:var(--muted)} .calc dd{margin:0;font-family:var(--f-mono);word-break:break-all}
+.err{color:var(--bad);font-size:.9rem}
+
+/* seq diagrams */
+.seq{position:relative;margin:6px auto;max-width:620px;padding-top:4px}
+.seq::before,.seq::after{content:"";position:absolute;top:30px;bottom:0;border-left:2px dashed var(--line)}
+.seq::before{left:60px} .seq::after{right:60px}
+.seq-h{display:flex;justify-content:space-between}
+.seq-h b{font:600 .85rem var(--f-mono);background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:6px;min-width:120px;text-align:center}
+.msg{position:relative;height:58px}
+.msg .ln{position:absolute;left:60px;right:60px;top:32px;border-top:3px solid var(--accent);transform:scaleX(0)}
+.msg.r .ln{transform-origin:left} .msg.l .ln{transform-origin:right;border-top-color:var(--c-bl)}
+.msg.on .ln{animation:draw .6s var(--d,0s) both}
+.msg .ln::after{content:"";position:absolute;top:-7px;border:6px solid transparent}
+.msg.r .ln::after{right:-2px;border-left:10px solid var(--accent);border-right:0}
+.msg.l .ln::after{left:-2px;border-right:10px solid var(--c-bl);border-left:0}
+.msg .lbl{position:absolute;left:0;right:0;top:6px;text-align:center;font:600 .9rem var(--f-mono)}
+.msg .sub{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:.78rem;color:var(--muted);background:linear-gradient(transparent,transparent)}
+.msg.lost .ln{border-top-style:dashed;border-top-color:var(--bad)} .msg.lost .ln::after{display:none}
+.msg.lost .lbl{color:var(--bad)}
+.msg.hl{outline:none} .msg.hl .lbl{color:var(--accent)}
+
+/* scene 11/12/13/14/15 */
+.dg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.dgm{width:54px;text-align:center;border:2px solid var(--ink);border-radius:6px;padding:6px 0;font:600 .85rem var(--f-mono);background:var(--surface)}
+.dgm.x{border-color:var(--bad);color:var(--bad);border-style:dashed}
+.dgm.s{border-color:var(--ok);color:var(--ok)} .dgm.w{border-color:var(--c-or);color:var(--c-or)}
+.build{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.door{border:2px solid var(--ink);border-radius:4px 4px 0 0;background:var(--surface);text-align:center;padding:8px 0 4px;font:600 .78rem var(--f-mono)}
+.door.open{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.roof{background:var(--ink);color:var(--bg);text-align:center;padding:6px;border-radius:6px 6px 0 0;font:600 .9rem var(--f-mono);margin-bottom:4px}
+.rng{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.rng div{padding:12px 8px;color:#fff;border-radius:4px;font-size:.85rem}
+.rng b{display:block;font-family:var(--f-mono)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;gap:6px;max-width:560px;margin:0 auto}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:6px 8px;border-radius:6px}
+.mrow label{font-size:.9rem;color:var(--muted)}
+.mrow .fv{font:500 .95rem var(--f-mono);border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 10px}
+.mrow .n{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 .78rem var(--f-mono);margin-right:6px}
+.meter{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:.88rem}
+.meter i{display:block;height:12px;border-radius:6px;background:var(--c-bl)} .meter i.o{background:var(--c-or)}
+.chs{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.chs div{text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:4px;font:500 .82rem var(--f-mono);background:var(--surface)}
+.chs div.g{background:var(--c-gr);color:#fff;border-color:var(--c-gr)}
+.conn6{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.conn6 .card{border-top:5px solid var(--c-bl)} .conn6 .card:nth-child(2){border-top-color:var(--c-or)} .conn6 .card:nth-child(3){border-top-color:var(--c-gr)} .conn6 .card:nth-child(4){border-top-color:var(--c-br)}
+.spd{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+.spd i{display:block;height:7px;border-radius:4px;background:var(--accent)} .spd i.l{background:var(--c-bl)}
+.ladder{display:grid;gap:8px;max-width:640px;margin:0 auto}
+.ladder div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;align-items:start}
+.ladder div b.n{font:700 1.2rem var(--f-head);color:var(--accent)}
+.ladder code{font-family:var(--f-mono);background:var(--surface2);padding:1px 6px;border-radius:4px}
+.ladder small{display:block;color:var(--muted)}
+
+/* views */
+.q{overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.q p.qt{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{overflow-wrap:anywhere;text-align:left;font:400 .96rem var(--f-body);padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)} .opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin:8px 0 0;font-size:.92rem;color:var(--muted)}
+.g{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gk{font:600 1rem var(--f-mono);color:var(--accent);word-break:break-word}
+.g p{margin:2px 0 4px;color:var(--muted);font-size:.93rem} .g b{font-weight:600}
+.find{width:100%;font:400 1rem var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-bottom:6px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px} .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.score{font:700 3rem var(--f-head);color:var(--accent)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.plan{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{counter-increment:p;padding-left:34px;position:relative}
+.plan li::before{content:counter(p);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;font:600 .8rem/24px var(--f-mono)}
+@media (max-width:560px){.g{grid-template-columns:minmax(0,1fr);gap:2px}.demo{grid-template-columns:auto 64px auto;gap:8px}.map{grid-template-columns:minmax(0,1fr) 12px minmax(0,1.2fr)}.msg .lbl{font-size:.8rem}.seq-h b{min-width:90px}.seq::before{left:45px}.seq::after{right:45px}.msg .ln{left:45px;right:45px}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="tab" id="btnToc" aria-expanded="false" aria-controls="toc">≡ Темы</button>
+    <div class="brand"><b>Сети к зачёту</b><span id="crumb"></span></div>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-view="lesson">Разбор</button>
+      <button class="tab" data-view="gloss">Аббревиатуры</button>
+      <button class="tab" data-view="exam">Проверка</button>
+    </nav>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div id="toc" hidden></div>
+</header>
+<main id="app"></main>
+
+<script>
+
+/* ===== Глоссарий: [ключ, English, что это и как работает, № темы] ===== */
+const GL = [
+['bps','bits per second','Единица скорости: сколько бит проходит за секунду. 1 Мбит/с = 1 000 000 бит/с. В байте 8 бит, поэтому 100 Мбит/с ≈ 12,5 МБ/с.',1],
+['Simplex','simple (one-way)','Передача только в одну сторону: один говорит, другой слушает. Телевидение, радиоприёмник.',1],
+['Half-Duplex','half two-way','В обе стороны, но по очереди: пока один говорит, другой молчит. Рация, старые Ethernet-сети на концентраторах.',1],
+['Full-Duplex','full two-way','В обе стороны одновременно. Телефон, современный Ethernet: у витой пары разные провода на приём и передачу.',1],
+['Hz','Hertz','Герц: число колебаний сигнала в секунду. МГц = миллион, ГГц = миллиард. Чем выше частота, тем больше данных, но хуже проходит через стены.',1],
+['PAN','Personal Area Network','Личная сеть вокруг одного человека (радиус порядка 10 м): наушники, мышь, часы, смартфон. Обычно Bluetooth.',2],
+['LAN','Local Area Network','Локальная сеть на небольшой территории: квартира, офис, школа. Устройства соединены кабелями через коммутатор.',2],
+['VLAN','Virtual Local Area Network','Виртуальная LAN. Один физический коммутатор настраивают так, что порты делятся на изолированные группы (например, бухгалтерия и гости). Кадры помечают тегом по стандарту IEEE 802.1Q.',2],
+['WLAN','Wireless Local Area Network','LAN без проводов: устройства подключаются к точке доступа по радио (Wi-Fi, IEEE 802.11).',2],
+['WMN','Wireless Mesh Network','Ячеистая беспроводная сеть: несколько точек доступа связаны между собой по радио и вместе покрывают большую площадь. Если одна точка выйдет из строя, трафик пойдёт в обход.',2],
+['MAN','Metropolitan Area Network','Сеть масштаба города или квартала: объединяет здания и офисы, обычно принадлежит провайдеру.',2],
+['WAN','Wide Area Network','Глобальная сеть на огромных расстояниях (страны, континенты). Соединяет множество LAN через каналы провайдеров. Интернет — крупнейшая WAN.',2],
+['VPN','Virtual Private Network','Виртуальная частная сеть. Данные шифруются и идут через интернет внутри защищённого «туннеля» до другой сети, как будто ты подключён к ней напрямую.',2],
+['Wi-Fi','торговая марка Wi-Fi Alliance','Название технологий беспроводной LAN на стандартах IEEE 802.11. Расшифровка «Wireless Fidelity» — маркетинговая, официального значения у слова нет.',2],
+['OSI','Open Systems Interconnection','Эталонная модель взаимодействия открытых систем (ISO, 1984). Делит работу сети на 7 уровней, чтобы разные производители делали совместимое оборудование.',3],
+['ISO','International Organization for Standardization','Международная организация по стандартизации. Автор модели OSI.',3],
+['PDU','Protocol Data Unit','Единица данных протокола: как называется порция данных на данном уровне. L1 — биты, L2 — кадры, L3 — пакеты, L4 — сегменты (TCP) или датаграммы (UDP).',3],
+['Encapsulation','encapsulation (инкапсуляция)','Упаковка: при отправке каждый уровень добавляет к данным свой заголовок, как конверт в конверт. Получатель снимает заголовки в обратном порядке (декапсуляция).',3],
+['FCS','Frame Check Sequence','Контрольная сумма в конце кадра (считается по алгоритму CRC, Cyclic Redundancy Check). Получатель пересчитывает её и отбрасывает повреждённые кадры.',3],
+['MAC','Media Access Control','Подуровень канального уровня и название физического адреса сетевой карты. Кадры внутри LAN доставляются именно по MAC-адресам.',3],
+['IP','Internet Protocol','Протокол сетевого уровня: даёт устройствам логические адреса и позволяет пакетам пройти через много сетей. Не гарантирует доставку.',4],
+['TCP','Transmission Control Protocol','Транспортный протокол с гарантией: сначала устанавливает соединение, нумерует данные, подтверждает получение и повторяет потерянное.',4],
+['UDP','User Datagram Protocol','Транспортный протокол без гарантий: отправил датаграмму и забыл. Нет соединения, подтверждений и порядка, зато быстро и мало накладных расходов.',4],
+['TCP/IP','Transmission Control Protocol / Internet Protocol','Стек протоколов интернета, 4 уровня: прикладной, транспортный, межсетевой, сетевого доступа. Назван по двум главным протоколам.',4],
+['Protocol','protocol (протокол)','Набор правил, по которым устройства обмениваются данными: формат сообщений, порядок, что делать при ошибке. Общий язык устройств.',4],
+['CSMA/CD','Carrier Sense Multiple Access with Collision Detection','Множественный доступ с контролем несущей и обнаружением коллизий (проводной Ethernet на общей среде). Слушаю линию → передаю → если заметил столкновение, посылаю сигнал JAM, жду случайное время и повторяю.',5],
+['CSMA/CA','Carrier Sense Multiple Access with Collision Avoidance','То же, но с избеганием коллизий (Wi-Fi). Радио нельзя слушать во время передачи, поэтому: слушаю → жду случайную паузу → передаю → жду подтверждение ACK; нет ACK — повтор.',5],
+['Collision','collision (коллизия)','Два устройства передали одновременно в общую среду, сигналы смешались, данные испорчены.',5],
+['IEEE','Institute of Electrical and Electronics Engineers','Институт инженеров электротехники и электроники. Выпускает сетевые стандарты: 802.3 — Ethernet, 802.11 — Wi-Fi, 802.15 — PAN (Bluetooth и др.).',5],
+['Ethernet','Ethernet (IEEE 802.3)','Стандарт проводных LAN: кабели, разъёмы, формат кадра. Скорости от 10 Мбит/с до сотен Гбит/с.',5],
+['ACK','Acknowledgement','Подтверждение: короткое сообщение «получил». Есть и в Wi-Fi (канальный уровень), и в TCP (транспортный).',5],
+['RTS/CTS','Request To Send / Clear To Send','Необязательное рукопожатие в Wi-Fi: передатчик спрашивает «можно?», точка отвечает «свободно», остальные молчат. Защищает от проблемы скрытых узлов.',5],
+['NIC','Network Interface Card','Сетевая карта (адаптер): подключает устройство к сети, имеет уникальный MAC-адрес. Бывает проводной и беспроводной.',6],
+['AP','Access Point','Точка доступа: принимает радиосигнал от беспроводных устройств и передаёт его в проводную сеть.',6],
+['PoE','Power over Ethernet','Питание по сетевому кабелю: по тем же витым парам идут и данные, и электричество. Питает камеры, точки доступа, IP-телефоны. Стандарты IEEE 802.3af (до 15,4 Вт), 802.3at (30 Вт), 802.3bt (60–90 Вт).',6],
+['PSE / PD','Power Sourcing Equipment / Powered Device','В PoE: PSE — источник питания (коммутатор или инжектор), PD — потребитель (камера, AP). Они сами договариваются о мощности.',6],
+['Hub','hub (концентратор)','Тупое устройство 1 уровня: пришло на один порт — разослал на все остальные. Все порты в одной зоне коллизий.',6],
+['Switch','switch (коммутатор)','Устройство 2 уровня. Запоминает, какой MAC за каким портом (таблица MAC-адресов), и шлёт кадр только в нужный порт. Каждый порт — отдельный микросегмент без коллизий.',6],
+['Router','router (маршрутизатор)','Устройство 3 уровня: соединяет разные сети, по IP-адресу назначения и таблице маршрутов выбирает следующий узел. Не пропускает широковещание между сетями.',6],
+['UTP','Unshielded Twisted Pair','Неэкранированная витая пара: 4 пары проводов, скрученных попарно. Скрутка гасит наводки. Самый распространённый кабель Ethernet.',7],
+['STP','Shielded Twisted Pair','Экранированная витая пара: пары в фольге или оплётке, лучше защищена от помех, дороже и жёстче.',7],
+['RJ-45','Registered Jack 45','Восьмиконтактный разъём для витой пары (8P8C). Стандартный «сетевой штекер».',7],
+['T568A / T568B','TIA/EIA-568 wiring schemes','Две схемы порядка цветных проводов в RJ-45. Различаются только тем, что зелёная и оранжевая пары поменялись местами. Один конец A, другой B — кроссовер.',7],
+['Cat','Category','Категория кабеля (Cat5, Cat5e, Cat6…). Чем выше, тем выше допустимая частота и скорость. Максимальная длина сегмента — 100 м.',7],
+['TIA/EIA','Telecommunications Industry Association / Electronic Industries Alliance','Организации, которые выпустили стандарт структурированных кабельных систем 568 (схемы T568A/B, категории кабелей).',7],
+['EMI','Electromagnetic Interference','Электромагнитные помехи: от моторов, ламп, силовых кабелей. Портят сигнал в меди, но не влияют на оптоволокно.',7],
+['LED','Light Emitting Diode','Светодиод: дешёвый источник света с широким пучком. Используется в многомодовом оптоволокне.',8],
+['Laser','Light Amplification by Stimulated Emission of Radiation','Лазер: узкий мощный когерентный луч. Нужен для одномодового оптоволокна и больших расстояний.',8],
+['SMF / MMF','Single-Mode Fiber / Multi-Mode Fiber','Одномодовое (сердечник ≈ 9 мкм, один луч, лазер, десятки км) и многомодовое (50 или 62,5 мкм, много лучей, светодиод, сотни метров) волокно.',8],
+['ST','Straight Tip','Разъём оптоволокна с байонетным креплением: вставил и повернул. Один из первых.',8],
+['SC','Subscriber Connector (или Standard Connector)','Квадратный разъём «push-pull»: вставил — защёлкнулся. Очень распространён в LAN и WAN.',8],
+['LC','Lucent Connector (или Little Connector)','Уменьшенный вариант SC, половина размера. Дуплексный LC — два LC вместе: одно волокно на передачу, другое на приём.',8],
+['OUI','Organizationally Unique Identifier','Первые 24 бита MAC-адреса: код производителя, выдаётся IEEE. Последние 24 бита производитель назначает сам.',9],
+['IPv4','Internet Protocol version 4','Адрес 32 бита, 4 числа (октета) от 0 до 255 через точки: 192.168.1.10. Всего около 4,3 млрд адресов, поэтому их не хватает.',9],
+['IPv6','Internet Protocol version 6','Адрес 128 бит, 8 групп по 4 hex-цифры через двоеточие. Адресов практически неограниченно, нет широковещания, адрес link-local есть всегда.',9],
+['Hex','hexadecimal (шестнадцатеричная)','Система счисления с 16 цифрами: 0–9 и A–F. Одна hex-цифра = 4 бита. Поэтому MAC и IPv6 так записывают.',9],
+['Subnet mask','subnet mask (маска подсети)','32-битное число: единицы — часть адреса, которая означает сеть, нули — номер устройства в ней. 255.255.255.0 = 24 единицы подряд.',9],
+['CIDR','Classless Inter-Domain Routing','Запись маски через слеш: /24 — первые 24 бита это сеть. Например, 192.168.1.10/24.',9],
+['Broadcast','broadcast (широковещание)','Сообщение «всем в этой сети». В IPv4 — адрес, где все биты хоста равны 1 (192.168.1.255 для /24).',9],
+['DHCP','Dynamic Host Configuration Protocol','Автоматически выдаёт устройству IP-адрес, маску, шлюз и DNS на время (аренда, lease). Порты UDP 67 (сервер) и 68 (клиент).',10],
+['DORA','Discover – Offer – Request – Acknowledge','Четыре сообщения DHCP: клиент ищет сервер → сервер предлагает адрес → клиент просит его → сервер подтверждает.',10],
+['DNS','Domain Name System','«Телефонная книга» интернета: превращает имя сайта (example.com) в IP-адрес. Порт 53 (обычно UDP, для больших ответов TCP).',10],
+['ICMP','Internet Control Message Protocol','Служебные сообщения и ошибки сетевого уровня («хост недоступен», «время жизни истекло»). Команды ping и traceroute работают на нём.',10],
+['APIPA','Automatic Private IP Addressing','Если DHCP не ответил, Windows сама назначает себе адрес 169.254.x.x (IPv4 link-local). Выйти в интернет с ним нельзя, только общаться с соседями в LAN.',10],
+['Link-local','link-local address','Адрес, действующий только в пределах своей локальной сети, роутеры его не пропускают. IPv4: 169.254.0.0/16. IPv6: начинается с fe80, есть у каждого интерфейса всегда.',10],
+['Gateway','default gateway (шлюз по умолчанию)','Адрес роутера, куда устройство отправляет всё, что не из его сети. Без шлюза выхода в интернет нет.',10],
+['ARP','Address Resolution Protocol','Находит MAC-адрес по известному IP в той же LAN: «у кого IP 192.168.1.1? Ответь своим MAC». Ответы запоминаются в ARP-таблице.',10],
+['NAT','Network Address Translation','Роутер подменяет частные адреса (192.168.x.x) своим одним публичным адресом при выходе в интернет. Благодаря этому IPv4 до сих пор хватает.',10],
+['TTL','Time To Live','Счётчик в IP-пакете: каждый роутер уменьшает его на 1, при нуле пакет уничтожается. Защищает от вечных петель. На нём работает traceroute.',10],
+['SYN','Synchronize','Флаг TCP: «хочу установить соединение, мой начальный номер такой-то». Первое сообщение рукопожатия.',11],
+['FIN','Finish','Флаг TCP: «я закончил передачу». Используется при аккуратном закрытии соединения.',11],
+['Handshake','three-way handshake (трёхстороннее рукопожатие)','Установка TCP-соединения: SYN → SYN-ACK → ACK. После этого можно слать данные.',11],
+['Port','port (порт)','Число 0–65535 (16 бит), по которому система понимает, какой программе отдать данные. IP — адрес дома, порт — номер квартиры.',12],
+['IANA','Internet Assigned Numbers Authority','Организация, которая ведёт реестр портов, IP-адресов и других интернет-параметров.',12],
+['HTTP','HyperText Transfer Protocol','Протокол веб-страниц (порт 80). Данные идут открытым текстом.',12],
+['HTTPS','HTTP Secure','HTTP поверх шифрования TLS (порт 443). Замочек в браузере.',12],
+['TLS','Transport Layer Security','Шифрование и проверка подлинности сервера поверх TCP (преемник SSL). Делает HTTP защищённым.',12],
+['SMTP','Simple Mail Transfer Protocol','Отправка почты и передача между почтовыми серверами. Порт 25.',12],
+['POP3','Post Office Protocol version 3','Получение почты: письма скачиваются на устройство, обычно удаляются с сервера. Порт 110.',12],
+['IMAP','Internet Message Access Protocol','Получение почты: письма остаются на сервере, синхронизируются между устройствами. Порт 143.',12],
+['FTP','File Transfer Protocol','Передача файлов. Порт 21 — команды, порт 20 — данные. Пароль идёт открытым текстом.',12],
+['SSH','Secure Shell','Защищённый удалённый доступ к командной строке и безопасная передача файлов. Всё шифруется. Порт 22.',12],
+['Telnet','Teletype Network','Старый удалённый терминал, всё (и пароль) идёт открытым текстом, поэтому небезопасен. Порт 23.',12],
+['RDP','Remote Desktop Protocol','Удалённый рабочий стол Windows: видишь экран другого компьютера. Порт 3389.',12],
+['NetBIOS','Network Basic Input/Output System','Старая служба имён и общего доступа к файлам в Windows-сетях. Порты 137 (имена), 138 (датаграммы), 139 (сеансы).',12],
+['LDAP','Lightweight Directory Access Protocol','Доступ к каталогу пользователей и ресурсов (например, Active Directory): кто есть в организации, какие права. Порт 389.',12],
+['Socket','socket (сокет)','Пара «IP-адрес : порт», например 192.168.1.10:50432. Соединение определяется двумя сокетами: клиента и сервера.',12],
+['SSID','Service Set Identifier','Имя Wi-Fi сети, которое ты видишь в списке сетей (до 32 символов).',13],
+['WPA2 / WPA3','Wi-Fi Protected Access 2 / 3','Режимы защиты Wi-Fi с шифрованием AES и паролем. WPA3 новее и надёжнее WPA2. WEP устарел и взламывается за минуты.',13],
+['WEP','Wired Equivalent Privacy','Самый старый и ненадёжный способ защиты Wi-Fi. Не использовать.',13],
+['GHz','Gigahertz','Гигагерц, миллиард колебаний в секунду. Wi-Fi работает на 2,4 ГГц, 5 ГГц (и 6 ГГц в Wi-Fi 6E).',13],
+['Wi-Fi 4/5/6','IEEE 802.11n / ac / ax','Поколения Wi-Fi: 802.11n (Wi-Fi 4, 2,4 и 5 ГГц), 802.11ac (Wi-Fi 5, 5 ГГц), 802.11ax (Wi-Fi 6, 2,4 и 5 ГГц). Старые: 802.11b/g — 2,4 ГГц.',13],
+['DSL','Digital Subscriber Line','Интернет по обычному телефонному медному проводу. Голос и данные идут на разных частотах, поэтому можно говорить и сидеть в сети одновременно.',14],
+['ADSL','Asymmetric DSL','DSL, где приём быстрее отдачи (асимметрия), потому что обычно скачивают больше, чем отправляют.',14],
+['DOCSIS','Data Over Cable Service Interface Specification','Стандарт передачи данных по кабельному телевидению (коаксиал). Кабель обычно общий для многих абонентов, скорость делится.',14],
+['FTTH','Fiber To The Home','Оптоволокно прямо до квартиры. Самая высокая скорость и стабильность.',14],
+['ISP','Internet Service Provider','Интернет-провайдер: компания, которая подключает тебя к интернету.',14],
+['LTE','Long Term Evolution','Стандарт мобильной связи 4G. Дальше 5G. Телефон может раздавать интернет другим устройствам (модем-режим, hotspot).',14],
+['ping','Packet INternet Groper','Команда проверки связи: шлёт ICMP Echo Request и ждёт Echo Reply, показывает время отклика и потери.',15],
+['ipconfig','IP configuration (Windows) / ip a, ifconfig (Linux)','Команда показывает IP-адрес, маску, шлюз и DNS своего компьютера. Первое, что проверяют при проблемах.',15],
+['traceroute','traceroute (Windows: tracert)','Показывает цепочку роутеров до цели: шлёт пакеты с растущим TTL, каждый роутер отвечает ICMP, так видны все прыжки и место обрыва.',15],
+['Firewall','firewall (брандмауэр)','Фильтр трафика по правилам: какие порты, адреса и протоколы разрешены. Частая причина «ping не проходит» и «SSH не подключается».',15],
+['Loopback','loopback 127.0.0.1','Адрес «я сам». Пакеты не покидают компьютер. Если ping 127.0.0.1 не работает, сломан сам сетевой стек. В IPv6 это ::1.',15]
+];
+const G = Object.fromEntries(GL.map(r=>[r[0],r]));
+
+/* ===== Помощники ===== */
+const Q=(q,right,wrong,why)=>({q,o:[right,...wrong],why});
+function seq(a,b,msgs){
+  return `<div class="seq"><div class="seq-h"><b>${a}</b><b>${b}</b></div>`+msgs.map(m=>
+    `<div class="msg ${m[0]}${m[4]?' '+m[4]:''}" data-from="${m[3]}" data-at="${m[3]}" style="--d:${m[5]||0}s"><span class="lbl">${m[1]}</span><i class="ln"></i><span class="sub">${m[2]||''}</span></div>`).join('')+`</div>`;
+}
+const lane=(n,cls,a,b,label,sub)=>`<div class="lane ${cls}" data-from="${n}" data-at="${n}"><span class="node">${a}</span><div class="track"><i class="pk f"></i>${cls==='simp'?'':'<i class="pk b"></i>'}</div><span class="node">${b}</span><div class="lname"><b>${label}</b><small>${sub}</small></div></div>`;
+const sine=(w,h,amp,ph,per)=>{let d='';for(let x=0;x<=w;x+=4){const y=h/2+amp*Math.sin((x/per)*2*Math.PI+ph);d+=(x?'L':'M')+x+','+y.toFixed(1)}return d};
+const bitsOf=(n,w)=>n.toString(2).padStart(w,'0');
+
+const SC=[];
+
+/* 1 ---------------------------------------------------------------- */
+SC.push({
+ id:'media', t:'Среды передачи, пропускная способность, режимы',
+ hook:'Как данные физически добираются от одного устройства к другому и что ограничивает скорость.',
+ steps:[
+  'Начнём с основы: по чему летят данные, насколько быстро и в какую сторону.',
+  'Среда передачи — то, по чему летят данные: свет в оптоволокне, электрический ток в медной витой паре, радиоволны в беспроводной связи.',
+  'Пропускная способность — максимум данных за секунду, измеряется в бит/с. Как ширина трубы: чем шире, тем больше протекает.',
+  'Simplex — только в одну сторону. Телевизор: сигнал идёт к тебе, назад ничего.',
+  'Half-Duplex — в обе стороны, но по очереди. Рация: сказал «приём» и слушаешь.',
+  'Full-Duplex — в обе стороны одновременно. Телефонный разговор; современный Ethernet тоже.'],
+ vis:`
+ <div class="cards" data-r="1,2">
+  <div class="card mtop" data-from="1" data-at="1" style="border-top-color:var(--c-bl)"><b>Оптоволокно</b><small>свет по стеклянной нити</small></div>
+  <div class="card mtop" data-from="1" data-at="1" style="border-top-color:var(--c-or)"><b>Витая пара</b><small>электрический ток по меди</small></div>
+  <div class="card mtop" data-from="1" data-at="1" style="border-top-color:var(--c-gr)"><b>Беспроводная связь</b><small>радиоволны в воздухе</small></div>
+ </div>
+ <div data-r="2,2" data-from="2" data-at="2">
+  <div class="pipe-row"><span>10 Мбит/с</span><div class="pipe thin"></div></div>
+  <div class="pipe-row"><span>1 Гбит/с</span><div class="pipe wide"></div></div>
+ </div>
+ <div class="lanes" data-r="3,5">
+  ${lane(3,'simp','ТВ-вышка','Телевизор','Simplex','только в одну сторону')}
+  ${lane(4,'half','Рация 1','Рация 2','Half-Duplex','в обе стороны, но по очереди')}
+  ${lane(5,'full','Телефон 1','Телефон 2','Full-Duplex','в обе стороны одновременно')}
+ </div>`,
+ points:['Среда передачи: оптоволокно (свет), витая пара (медь), беспроводная (радиоволны).','Пропускная способность — сколько максимум данных проходит за секунду (бит/с, Мбит/с).','Simplex — в одну сторону (ТВ). Half-Duplex — в обе, но по очереди (рация). Full-Duplex — в обе одновременно (телефон).'],
+ abbr:['bps','Hz','Simplex','Half-Duplex','Full-Duplex'],
+ extra:{t:'Три слова, которые путают',html:`<ul><li><b>Bandwidth (пропускная способность)</b> — теоретический максимум канала, «ширина трубы».</li><li><b>Throughput</b> — реальная скорость, которую ты получаешь (всегда ниже: помехи, заголовки, нагрузка).</li><li><b>Latency (задержка)</b> — сколько времени данные идут от точки до точки, в миллисекундах. Широкая труба не делает задержку меньше: у спутника скорость высокая, а задержка большая.</li></ul><p>Приставки: 1 Кбит/с = 1000 бит/с, 1 Мбит/с = 1000 Кбит/с, 1 Гбит/с = 1000 Мбит/с. В байте 8 бит, поэтому 100 Мбит/с ≈ 12,5 МБ/с. Заметь, что провайдеры считают в <i>бит</i>, а браузер показывает в <i>байтах</i>.</p>`},
+ quiz:[
+  Q('Какой режим передачи у рации?','Half-Duplex',['Simplex','Full-Duplex','Multiplex'],'В обе стороны, но по очереди: говорит один, слушает другой.'),
+  Q('Что такое пропускная способность?','Максимум данных, который канал пропускает за секунду',['Время, за которое пакет доходит до цели','Длина кабеля','Количество подключённых устройств'],'Это «ширина трубы» в бит/с. Время доставки называется задержкой (latency).'),
+  Q('Телефонный разговор — это…','Full-Duplex',['Simplex','Half-Duplex','Только беспроводная передача'],'Оба собеседника могут говорить и слышать одновременно.')]
+});
+
+/* 2 ---------------------------------------------------------------- */
+SC.push({
+ id:'types', t:'Типы сетей',
+ hook:'PAN, LAN, MAN, WAN, а ещё VLAN, WLAN, WMN и VPN: чем они отличаются.',
+ steps:[
+  'Сети различают по размеру и по способу построения. Начнём с размера: от одного человека до всего мира.',
+  'PAN, Personal Area Network — личные устройства одного человека: мышь, наушники, смартфон. Обычно Bluetooth, несколько метров.',
+  'LAN, Local Area Network — сеть по кабелям на небольшой территории: квартира, офис, школа.',
+  'MAN, Metropolitan Area Network — сеть размером с квартал или город, обычно у провайдера.',
+  'WAN, Wide Area Network — сеть на огромных расстояниях. Интернет — это и есть WAN. Порядок по размеру: PAN, LAN, MAN, WAN.',
+  'VLAN, Virtual LAN — одну физическую сеть программно делят на изолированные части. Бухгалтерия и гости на одном коммутаторе, но друг друга не видят.',
+  'WLAN, Wireless LAN — это LAN без проводов, по радио (Wi-Fi). WMN, Wireless Mesh Network — несколько точек доступа вместе расширяют покрытие Wi-Fi.',
+  'VPN, Virtual Private Network — защищённый «туннель» к другой сети через интернет. Данные шифруются.'],
+ vis:`<div class="split">
+  <svg class="rings" viewBox="0 0 340 340" role="img" aria-label="Вложенные круги: PAN внутри LAN, внутри MAN, внутри WAN">
+   <g class="rg" data-from="4" data-at="4"><circle cx="170" cy="170" r="165"/><text x="170" y="28">WAN</text><text class="s" x="170" y="44">страны, мир</text></g>
+   <g class="rg" data-from="3" data-at="3"><circle cx="170" cy="170" r="125"/><text x="170" y="68">MAN</text><text class="s" x="170" y="84">город, квартал</text></g>
+   <g class="rg" data-from="2" data-at="2"><circle cx="170" cy="170" r="85"/><text x="170" y="109">LAN</text><text class="s" x="170" y="124">дом, офис</text></g>
+   <g class="rg r1" data-from="1" data-at="1"><circle cx="170" cy="170" r="45"/><text x="170" y="172">PAN</text><text class="s" x="170" y="188">~10 м</text></g>
+  </svg>
+  <div class="tags">
+   <div class="card" data-from="5" data-at="5"><b>VLAN</b><small>Virtual LAN: один коммутатор, несколько изолированных сетей</small></div>
+   <div class="card" data-from="6" data-at="6"><b>WLAN и WMN</b><small>Wi-Fi сеть; несколько точек доступа образуют единое покрытие</small></div>
+   <div class="card" data-from="7" data-at="7"><b>VPN</b><small>зашифрованный туннель через интернет до другой сети</small></div>
+  </div></div>`,
+ points:['PAN — личные устройства (Bluetooth). LAN — сеть по кабелям на малой территории. MAN — квартал/город. WAN — огромные расстояния, например интернет.','По размеру: PAN → LAN → MAN → WAN.','VLAN — программное деление одной LAN на изолированные части. WLAN — Wi-Fi LAN. WMN — несколько точек доступа расширяют покрытие. VPN — защищённый туннель через интернет.'],
+ abbr:['PAN','LAN','VLAN','WLAN','WMN','MAN','WAN','VPN','Wi-Fi'],
+ extra:{t:'Что ещё могут спросить',html:`<ul><li><b>Чем интернет отличается от WAN?</b> Интернет — это огромная WAN, составленная из множества сетей провайдеров. Другие WAN (например, сеть банка между его филиалами) закрыты.</li><li><b>Зачем VLAN?</b> Безопасность (гости не видят бухгалтерию), меньше широковещательного шума, гибкость: сеть настраивается программой, а не перекладыванием кабелей. Теги по стандарту IEEE 802.1Q.</li><li><b>Что даёт VPN?</b> Шифрование и подмену «точки входа»: ты подключён к корпоративной сети, будто сидишь в офисе. Протоколы: IPsec, OpenVPN, WireGuard.</li></ul>`},
+ quiz:[
+  Q('Какая сеть самая большая по размеру?','WAN',['LAN','MAN','PAN'],'Порядок: PAN → LAN → MAN → WAN.'),
+  Q('Что делает VLAN?','Программно делит одну физическую сеть на изолированные части',['Передаёт данные по радио','Шифрует трафик в интернете','Соединяет города'],'Радио — это WLAN, шифрованный туннель — VPN.'),
+  Q('Наушники подключены к смартфону по Bluetooth. Это…','PAN',['LAN','MAN','WAN'],'Личные устройства одного человека — Personal Area Network.')]
+});
+
+/* 3 ---------------------------------------------------------------- */
+const LAY=[
+ [7,'Прикладной','Application','данные','Интерфейс для программ: браузер, почта. HTTP, SMTP, DNS','П','рогулкой'],
+ [6,'Представления','Presentation','данные','Формат, шифрование, сжатие (кодировки, TLS, JPEG)','П','еред'],
+ [5,'Сеансовый','Session','данные','Открывает, держит и закрывает сеанс связи','С','осиски'],
+ [4,'Транспортный','Transport','сегменты','Доставка нужной программе: TCP, UDP, порты','Т','ри'],
+ [3,'Сетевой','Network','пакеты','Путь между сетями: IP-адреса, маршрутизатор','С','обаке'],
+ [2,'Канальный','Data Link','кадры','Между соседями в одной сети: MAC, коммутатор','К','упил'],
+ [1,'Физический','Physical','биты','Сигналы по проводу, свету, радио: кабели, хабы','Ф','едя']];
+SC.push({
+ id:'osi', t:'Модель OSI и PDU',
+ hook:'Семь уровней сети и как данные «упаковываются» при отправке.',
+ steps:[
+  'OSI делит работу сети на 7 уровней, как этажи здания. PDU — как называется порция данных на каждом уровне. Идём снизу вверх.',
+  'Уровень 1, Физический. Гонит сигналы по проводу, свету или воздуху. PDU — биты. «Федя».',
+  'Уровень 2, Канальный. Передаёт между соседними устройствами по MAC-адресам. PDU — кадры. «Купил».',
+  'Уровень 3, Сетевой. Ищет путь между сетями по IP. PDU — пакеты. «Собаке».',
+  'Уровень 4, Транспортный. Доставляет данные нужной программе: TCP, UDP. PDU — сегменты. «Три».',
+  'Уровень 5, Сеансовый. Открывает, держит и закрывает сеанс связи. PDU — данные. «Сосиски».',
+  'Уровень 6, Представления. Формат, шифрование, сжатие. PDU — данные. «Перед».',
+  'Уровень 7, Прикладной. То, с чем работают программы: браузер, почта. PDU — данные. «Прогулкой».',
+  'Теперь отправка. Приложение создаёт данные (например, запрос страницы).',
+  'Транспортный уровень добавляет заголовок с портами. Получился сегмент.',
+  'Сетевой уровень добавляет заголовок с IP-адресами. Получился пакет.',
+  'Канальный уровень добавляет заголовок с MAC-адресами и контрольную сумму в конце. Получился кадр.',
+  'Физический уровень превращает кадр в биты: сигналы в кабеле, свет или радиоволны.',
+  'Получатель делает всё наоборот: снимает заголовки снизу вверх. Это декапсуляция. Инкапсуляция — упаковка при отправке.'],
+ vis:`<div class="split"><div class="layers">`+LAY.map(l=>`<div class="layer L${l[0]}" data-from="${l[0]}" data-at="${l[0]}"><span class="ln">${l[0]}</span><div class="lt"><b>${l[1]}</b><i>${l[2]}</i><small>${l[4]}</small></div><span class="pdu">${l[3]}</span><span class="mn"><b>${l[5]}</b>${l[6]}</span></div>`).join('')+`</div>
+ <div class="enc" data-r="8,13">
+  <div class="erow" data-from="8" data-pop><div class="nm">Данные · уровни 5–7</div><div class="segs"><span class="sg d">Данные</span></div></div>
+  <div class="erow" data-from="9" data-pop><div class="nm">Сегмент · уровень 4</div><div class="segs"><span class="sg t">TCP: порты</span><span class="sg d">Данные</span></div></div>
+  <div class="erow" data-from="10" data-pop><div class="nm">Пакет · уровень 3</div><div class="segs"><span class="sg i">IP: адреса</span><span class="sg t">TCP</span><span class="sg d">Данные</span></div></div>
+  <div class="erow" data-from="11" data-pop><div class="nm">Кадр · уровень 2</div><div class="segs"><span class="sg m">MAC</span><span class="sg i">IP</span><span class="sg t">TCP</span><span class="sg d">Данные</span><span class="sg f">FCS</span></div></div>
+  <div class="erow" data-from="12" data-pop><div class="nm">Биты · уровень 1</div><div class="segs"><span class="sg b">0101 1100 1010 0011 0110 …</span></div></div>
+  <div class="note" data-from="13" data-pop><b>Получатель:</b> биты → кадр → пакет → сегмент → данные. Каждый уровень читает только свой заголовок.</div>
+ </div></div>`,
+ points:['Уровни снизу вверх: Физический, Канальный, Сетевой, Транспортный, Сеансовый, Представления, Прикладной. Запоминалка: «Федя Купил Собаке Три Сосиски Перед Прогулкой».','PDU: биты (1), кадры (2), пакеты (3), сегменты (4), данные (5–7).','Канальный — MAC; сетевой — IP; транспортный — TCP/UDP; прикладной — браузер, почта.'],
+ abbr:['OSI','ISO','PDU','Encapsulation','FCS','MAC','IP'],
+ extra:{t:'Какое устройство на каком уровне',html:`<ul><li>L1: кабель, повторитель, хаб. L2: коммутатор, мост, сетевая карта (MAC). L3: маршрутизатор (IP). L4: TCP/UDP, порты, часть файрволов. L7: HTTP, SMTP, DNS.</li><li>Английская запоминалка сверху вниз (7→1): <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing. Снизу вверх: <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way.</li><li>В заголовках: на L4 — порты источника и назначения, на L3 — IP-адреса, на L2 — MAC-адреса и контрольная сумма FCS в конце кадра.</li><li>PDU 4-го уровня у UDP называют <b>датаграммой</b>, у TCP — сегментом.</li></ul>`},
+ quiz:[
+  Q('Как называется PDU сетевого уровня?','Пакет',['Кадр','Сегмент','Бит'],'L1 — биты, L2 — кадры, L3 — пакеты, L4 — сегменты.'),
+  Q('На каком уровне работает коммутатор (switch)?','Канальном (L2)',['Физическом (L1)','Сетевом (L3)','Транспортном (L4)'],'Коммутатор смотрит на MAC-адреса, а MAC — это канальный уровень.'),
+  Q('Какой уровень отвечает за шифрование, формат и сжатие?','Представления (L6)',['Сеансовый (L5)','Транспортный (L4)','Прикладной (L7)'],'Presentation: формат, шифрование, сжатие.'),
+  Q('Что происходит при инкапсуляции?','Каждый уровень добавляет к данным свой заголовок',['Заголовки снимаются','Данные сжимаются','Данные шифруются целиком'],'Снимают заголовки на стороне получателя — это декапсуляция.')]
+});
+
+/* 4 ---------------------------------------------------------------- */
+SC.push({
+ id:'tcpip', t:'Протоколы и модель TCP/IP',
+ hook:'Что такое протокол и как семь уровней OSI сворачиваются в четыре.',
+ steps:[
+  'Протокол — правила общения устройств, как общий язык. Без него два компьютера просто не поймут друг друга.',
+  'Примеры протоколов: TCP, UDP, IP, HTTP, DNS, FTP. У каждого своя работа и свой уровень.',
+  'Модель TCP/IP — та же идея, что OSI, но уровней четыре. Именно она реально используется в интернете.',
+  'Прикладной уровень TCP/IP объединяет уровни 5, 6 и 7 OSI. Здесь живут HTTP, DNS, FTP, SMTP.',
+  'Транспортный соответствует 4-му уровню OSI. Протоколы TCP и UDP.',
+  'Сетевой (межсетевой) — это 3-й уровень OSI. Протокол IP, адреса и маршруты.',
+  'Канальный (сетевого доступа) объединяет уровни 1 и 2 OSI: Ethernet, Wi-Fi, кабели, MAC.',
+  'Название — от двух главных протоколов. IP отвечает за адреса (куда доставить), TCP следит за соединением и доставкой.'],
+ vis:`<div class="pro" data-r="1,1">
+   <div class="card" data-from="1"><b>TCP</b><small>надёжная доставка</small></div><div class="card" data-from="1"><b>UDP</b><small>быстрая, без гарантий</small></div>
+   <div class="card" data-from="1"><b>IP</b><small>адреса и маршруты</small></div><div class="card" data-from="1"><b>HTTP</b><small>веб-страницы</small></div>
+   <div class="card" data-from="1"><b>DNS</b><small>имя → IP</small></div><div class="card" data-from="1"><b>FTP</b><small>передача файлов</small></div></div>
+  <div class="map" data-r="2,7">
+   <div class="mh" style="grid-column:1;grid-row:1">OSI · 7 уровней</div><div class="mh" style="grid-column:3;grid-row:1;margin-left:6px">TCP/IP · 4 уровня</div>
+   <div class="oc" style="grid-row:2;--c:var(--c-bl)" data-at="3"><span>7</span>Прикладной</div>
+   <div class="oc" style="grid-row:3;--c:var(--c-bl)" data-at="3"><span>6</span>Представления</div>
+   <div class="oc" style="grid-row:4;--c:var(--c-bl)" data-at="3"><span>5</span>Сеансовый</div>
+   <div class="oc" style="grid-row:5;--c:var(--c-gr)" data-at="4 7"><span>4</span>Транспортный</div>
+   <div class="oc" style="grid-row:6;--c:var(--c-or)" data-at="5 7"><span>3</span>Сетевой</div>
+   <div class="oc" style="grid-row:7;--c:var(--c-br)" data-at="6"><span>2</span>Канальный</div>
+   <div class="oc" style="grid-row:8;--c:var(--c-br)" data-at="6"><span>1</span>Физический</div>
+   <div class="tc" style="grid-row:2/5;--c:var(--c-bl)" data-at="3"><b>Прикладной</b><small>HTTP, DNS, FTP, SMTP</small></div>
+   <div class="tc" style="grid-row:5/6;--c:var(--c-gr)" data-at="4 7"><b>Транспортный</b><small>TCP, UDP</small></div>
+   <div class="tc" style="grid-row:6/7;--c:var(--c-or)" data-at="5 7"><b>Сетевой (межсетевой)</b><small>IP, ICMP</small></div>
+   <div class="tc" style="grid-row:7/9;--c:var(--c-br)" data-at="6"><b>Канальный (доступа)</b><small>Ethernet, Wi-Fi</small></div>
+  </div>`,
+ points:['Протокол — правила общения устройств. Примеры: TCP, UDP, IP, HTTP, DNS, FTP.','TCP/IP — 4 уровня: Прикладной (5–7 OSI), Транспортный (4), Сетевой/межсетевой (3), Канальный/сетевого доступа (1–2).','Название от протоколов: IP — адреса (куда), TCP — соединение и доставка.'],
+ abbr:['Protocol','TCP/IP','IP','TCP','UDP'],
+ extra:{t:'OSI или TCP/IP: что правильнее?',html:`<p>OSI — учебная теоретическая модель, удобная для объяснений и поиска неисправностей. TCP/IP — модель, по которой интернет реально построен. На практике говорят «уровень 2», «уровень 3» по OSI, а протоколы реализуют по TCP/IP.</p><ul><li>Протокол ARP (по IP найти MAC) стоит «между» L2 и L3, его обычно относят к канальному или межсетевому уровню.</li><li>ICMP работает на сетевом уровне, но используется «поверх» IP.</li></ul>`},
+ quiz:[
+  Q('Сколько уровней в модели TCP/IP?','4',['3','5','7'],'Прикладной, транспортный, сетевой (межсетевой), канальный (доступа).'),
+  Q('Какие уровни OSI объединяет прикладной уровень TCP/IP?','5, 6 и 7',['1 и 2','3 и 4','4, 5 и 6'],'Сеансовый, представления и прикладной.'),
+  Q('Что в названии TCP/IP отвечает за адреса?','IP',['TCP','Оба протокола поровну','Ни один'],'IP — куда доставить, TCP — следит за соединением и доставкой.')]
+});
+
+/* 5 ---------------------------------------------------------------- */
+SC.push({
+ id:'csma', t:'CSMA/CD, CSMA/CA и стандарты',
+ hook:'Что делать, если два устройства заговорили одновременно.',
+ steps:[
+  'Общая среда, как разговор в комнате: если два человека говорят одновременно, ничего не разобрать.',
+  'Если два устройства передают одновременно в общей среде, сигналы сталкиваются. Это коллизия.',
+  'CSMA/CD для проводов: слушаю линию, свободно — говорю. Заметил столкновение — останавливаюсь, жду случайное время и повторяю. CD — обнаружение коллизий.',
+  'CSMA/CA для Wi-Fi: слушаю, жду случайную паузу, передаю, жду подтверждение ACK. Нет ACK — повтор. CA — избегание коллизий.',
+  'Почему разные? По проводу можно услышать столкновение прямо во время передачи. По радио передатчик «глохнет» от собственного сигнала, поэтому приходится избегать, а не обнаруживать.',
+  'Стандарты: IEEE 802.3 — проводная сеть (Ethernet), IEEE 802.11 — беспроводная (Wi-Fi).'],
+ vis:`<div class="bus" data-r="1,2"><div class="h" style="left:8%">A</div><div class="h" style="left:calc(50% - 32px)">B</div><div class="h" style="right:8%">C</div><div class="wire"></div><div class="m a">A</div><div class="m c">C</div><div class="boom"></div></div>
+  <div data-r="2,2" data-from="2"><div class="flowt">CSMA/CD · Ethernet по проводам</div>
+   <div class="flow"><span class="st" style="--i:0">Слушаю линию</span><span class="ar">→</span><span class="st" style="--i:1">Свободно? Передаю</span><span class="ar">→</span><span class="st" style="--i:2">Столкновение!</span><span class="ar">→</span><span class="st" style="--i:3">Стоп + сигнал JAM</span><span class="ar">→</span><span class="st" style="--i:4">Случайная пауза</span><span class="ar">→</span><span class="st" style="--i:5">Повтор</span></div></div>
+  <div data-r="3,3"><div class="flowt">CSMA/CA · Wi-Fi</div>
+   <div class="flow"><span class="st" style="--i:0">Слушаю эфир</span><span class="ar">→</span><span class="st" style="--i:1">Случайная пауза</span><span class="ar">→</span><span class="st" style="--i:2">Передаю</span><span class="ar">→</span><span class="st" style="--i:3">Жду ACK</span><span class="ar">→</span><span class="st" style="--i:4">Нет ACK — повтор</span></div></div>
+  <div class="cards" data-r="4,4"><div class="card" style="border-top:5px solid var(--c-br)"><b>Провод</b><small>видно напряжение на линии, можно заметить столкновение и сразу остановиться</small></div><div class="card" style="border-top:5px solid var(--c-bl)"><b>Радио</b><small>свой сигнал заглушает чужой, столкновение не услышать. Надёжный признак успеха один: пришёл ACK</small></div></div>
+  <div class="cards" data-r="5,5"><div class="card" style="border-top:5px solid var(--c-br)"><b>IEEE 802.3</b><small>Ethernet, проводная сеть</small></div><div class="card" style="border-top:5px solid var(--c-bl)"><b>IEEE 802.11</b><small>Wi-Fi, беспроводная сеть</small></div></div>`,
+ points:['Проблема: два устройства передали одновременно — коллизия.','CSMA/CD (провода): слушаю → передаю → заметил столкновение → стоп, случайная пауза, повтор. CD = Collision Detection.','CSMA/CA (Wi-Fi): слушаю → случайная пауза → передаю → жду подтверждение. CA = Collision Avoidance.','IEEE 802.3 — Ethernet (провод). IEEE 802.11 — Wi-Fi.'],
+ abbr:['CSMA/CD','CSMA/CA','Collision','IEEE','Ethernet','ACK','RTS/CTS'],
+ extra:{t:'Детали, которые любят спрашивать',html:`<ul><li><b>CSMA</b> = Carrier Sense Multiple Access: «несколько устройств, прослушивание несущей перед передачей».</li><li><b>Случайная пауза</b> (backoff) нужна, чтобы два участника, поссорившиеся один раз, не столкнулись снова: у них разное время ожидания. После каждой новой коллизии диапазон пауз увеличивается.</li><li>Современные коммутаторы работают в <b>Full-Duplex</b>: у каждого порта своя линия, коллизий нет, и CSMA/CD фактически не нужен. Он остался в стандарте для хабов и Half-Duplex.</li><li>В Wi-Fi дополнительно бывает <b>RTS/CTS</b> — «можно?» и «можно, все молчат»: защищает от проблемы «скрытого узла» (две станции не слышат друг друга, но слышит точка).</li><li>Другие стандарты IEEE: 802.15 — PAN (Bluetooth, Zigbee), 802.1Q — VLAN.</li></ul>`},
+ quiz:[
+  Q('Какой метод используется в Wi-Fi?','CSMA/CA',['CSMA/CD','Только CSMA/CD с проводами','Simplex'],'Wi-Fi не слышит коллизий, поэтому избегает их и ждёт ACK.'),
+  Q('Что делает устройство в CSMA/CD при обнаружении коллизии?','Останавливается, ждёт случайное время и повторяет',['Продолжает передачу','Сразу отключается от сети','Отправляет данные по другому кабелю'],'Случайное время нужно, чтобы участники не столкнулись снова.'),
+  Q('Какой стандарт IEEE описывает Wi-Fi?','802.11',['802.3','802.1Q','802.15'],'802.3 — Ethernet, 802.11 — Wi-Fi.')]
+});
+
+/* 6 ---------------------------------------------------------------- */
+const DEV=[
+ ['Сетевая карта (NIC)','L1–2','даёт устройству подключиться к сети; у неё свой MAC'],
+ ['Повторитель (repeater)','L1','усиливает и восстанавливает слабый сигнал'],
+ ['Концентратор (hub)','L1','получил на один порт — тупо разослал во все остальные'],
+ ['Мост (bridge)','L2','делит LAN на сегменты, пересылает кадры по MAC'],
+ ['Коммутатор (switch)','L2','умный: шлёт кадр в порт нужного устройства, делит LAN на микросегменты'],
+ ['Точка доступа (AP)','L2','подключает беспроводные устройства к сети'],
+ ['Маршрутизатор (router)','L3','соединяет разные сети и выбирает путь; домашний роутер = router + switch + AP']];
+SC.push({
+ id:'devices', t:'Сетевые устройства и PoE',
+ hook:'Хаб, коммутатор, роутер: кто что умеет, и как питать камеру по сетевому кабелю.',
+ steps:[
+  'Семь устройств, которые нужно уметь различать. Идём от самых простых к самым умным.',
+  'Сетевая карта — даёт устройству подключиться к сети.',
+  'Повторитель — усиливает, а точнее восстанавливает, слабый сигнал.',
+  'Концентратор, hub — получил через один порт и тупо разослал во все остальные.',
+  'Мост — делит LAN на части, сегменты.',
+  'Коммутатор, switch — умный: шлёт данные в порт нужного устройства и делит LAN на микросегменты.',
+  'Точка доступа — подключает беспроводные устройства к сети.',
+  'Маршрутизатор, router — соединяет разные сети и выбирает путь. Домашний роутер заодно и коммутатор, и точка доступа.',
+  'Сравним. Hub: A отправил кадр для B, а копию получили все. Лишний трафик, одна общая зона коллизий.',
+  'Switch: запомнил, что B за портом 2, и отправил кадр только туда. Остальные порты свободны.',
+  'PoE, Power over Ethernet — питание идёт по тому же сетевому кабелю, что и данные. Так питают камеры, точки доступа и IP-телефоны.'],
+ vis:`<div class="devs" data-r="1,7">`+DEV.map((d,i)=>`<div class="card" data-from="${i+1}" data-at="${i+1}"><span class="lay">${d[1]}</span><b>${d[0]}</b><small>${d[2]}</small></div>`).join('')+`</div>
+ <div data-r="8,8"><div class="demo"><div class="pcs"><div class="pc">A<small>отправляет</small></div></div><div class="dv">HUB</div><div class="pcs"><div class="pc rx">B</div><div class="pc rx">C</div><div class="pc rx">D</div></div></div><p class="note"><b>Hub:</b> копия кадра ушла на все порты, даже на C и D, которым она не нужна.</p></div>
+ <div data-r="9,9"><div class="demo"><div class="pcs"><div class="pc">A<small>отправляет</small></div></div><div class="dv">SWITCH</div><div class="pcs"><div class="pc rx">B</div><div class="pc idle">C</div><div class="pc idle">D</div></div></div>
+  <div class="tw"><table class="tbl" style="max-width:360px;margin:0 auto"><tr><th>Порт</th><th>MAC в таблице</th></tr><tr><td>1</td><td>AA:AA… (A)</td></tr><tr class="hl"><td>2</td><td>BB:BB… (B)</td></tr><tr><td>3</td><td>CC:CC… (C)</td></tr></table></div></div>
+ <div data-r="10,10"><div class="poe"><div class="pc">Switch<small>PSE: источник</small></div><div class="cab"></div><div class="pc">Камера / AP<small>PD: потребитель</small></div></div>
+  <div class="tw"><table class="tbl"><tr><th>Стандарт</th><th>Название</th><th>Мощность</th></tr><tr><td>IEEE 802.3af</td><td>PoE</td><td>до 15,4 Вт</td></tr><tr><td>IEEE 802.3at</td><td>PoE+</td><td>до 30 Вт</td></tr><tr><td>IEEE 802.3bt</td><td>PoE++</td><td>до 60 / 90 Вт</td></tr></table></div></div>`,
+ points:['Сетевая карта — подключает к сети. Повторитель — усиливает сигнал. Концентратор (hub) — рассылает на все порты. Мост — делит LAN на сегменты.','Коммутатор (switch) — шлёт данные в порт нужного устройства, делит LAN на микросегменты. Точка доступа — подключает беспроводные устройства.','Маршрутизатор (router) — соединяет разные сети и выбирает путь; домашний роутер ещё и коммутатор с точкой доступа.','PoE — питание идёт по тому же кабелю, что и данные: камеры, точки доступа, IP-телефоны.'],
+ abbr:['NIC','AP','Hub','Switch','Router','PoE','PSE / PD'],
+ extra:{t:'Чем switch отличается от hub «на уровне MAC»',html:`<ul><li>Коммутатор <b>учится</b>: видит MAC-адрес отправителя в каждом кадре и записывает «этот MAC за таким-то портом». Если получателя в таблице нет, кадр рассылается на все порты (flooding).</li><li><b>Домен коллизий</b> — область, где возможны столкновения. У хаба все порты в одном домене, у коммутатора каждый порт отдельный. <b>Широковещательный домен</b> — область, куда доходит broadcast. Коммутатор его не делит (кроме VLAN), роутер делит.</li><li>PoE-устройства сами договариваются с источником о нужной мощности, поэтому обычная сетевая карта не сгорит.</li></ul>`},
+ quiz:[
+  Q('Какое устройство шлёт кадр только в порт нужного получателя?','Коммутатор (switch)',['Концентратор (hub)','Повторитель','Сетевая карта'],'Hub рассылает на все порты, switch умеет выбирать.'),
+  Q('Что делает маршрутизатор?','Соединяет разные сети и выбирает путь',['Усиливает сигнал','Подключает только беспроводные устройства','Питает камеры по кабелю'],'Работает на 3-м уровне по IP-адресам.'),
+  Q('Что такое PoE?','Питание по тому же сетевому кабелю, что и данные',['Протокол почты','Сеть с повышенной защитой','Режим передачи данных'],'Power over Ethernet: камеры, AP, IP-телефоны без отдельного блока питания.')]
+});
+
+/* 7 ---------------------------------------------------------------- */
+const pin=(n,c)=>`<div class="pinw" data-n="${n}"><div class="pin ${c}"></div>${n}</div>`;
+const pinsA=[['wg'],['g'],['wo'],['b'],['wb'],['o'],['wr'],['r']];
+const pinsB=[['wo'],['o'],['wg'],['b'],['wb'],['g'],['wr'],['r']];
+SC.push({
+ id:'copper', t:'Медные кабели и витая пара',
+ hook:'Почему провода скручены, что значат категории и в каком порядке обжимать разъём.',
+ steps:[
+  'Медные кабели чаще всего используются в виде витой пары. Разберём, почему именно так.',
+  'Провода скручены попарно. Помеха наводится на оба провода одинаково, и на приёмнике вычитается. Скрутка уменьшает помехи.',
+  'Витая пара стоит в большинстве сетей Ethernet. Разъём — RJ-45, длина сегмента до 100 метров.',
+  'Категории UTP: Cat5 — 100 Мбит/с и 100 МГц, Cat5e — 1 Гбит/с и 100 МГц, Cat6 — 1 Гбит/с и 250 МГц.',
+  'Схемы разводки — порядок цветных проводов в разъёме. Схема T568A: бело-зелёный, зелёный, бело-оранжевый, синий, бело-синий, оранжевый, бело-коричневый, коричневый.',
+  'T568B отличается только тем, что зелёная и оранжевая пары поменяны местами: контакты 1, 2, 3 и 6.',
+  'Если оба конца обжаты одинаково (A–A или B–B) — прямой кабель. A на одном конце и B на другом — кроссовер: для соединения одинаковых устройств, например двух компьютеров.'],
+ vis:`<div class="cards" data-r="1,1">
+   <div class="card" data-from="1"><b>Без скрутки</b><svg class="wv" viewBox="0 0 300 70"><path class="p1" d="M0,22L300,22"/><path class="p2" d="M0,48L300,48"/><path class="noise" d="M150,0L150,24"/></svg><small>помеха попадает только на верхний провод: сигнал искажён</small></div>
+   <div class="card" data-from="1"><b>Витая пара</b><svg class="wv" viewBox="0 0 300 70"><path class="p1" d="${sine(300,70,13,0,60)}"/><path class="p2" d="${sine(300,70,13,Math.PI,60)}"/><path class="noise" d="M150,0L150,34"/></svg><small>помеха попадает на оба провода поровну и вычитается</small></div></div>
+  <div class="cards" data-r="2,2"><div class="card" data-from="2"><b>UTP</b><small>Unshielded Twisted Pair, без экрана</small></div><div class="card" data-from="2"><b>STP</b><small>Shielded: пары в экране</small></div><div class="card" data-from="2"><b>RJ-45</b><small>8-контактный разъём</small></div><div class="card" data-from="2"><b>100 м</b><small>макс. длина сегмента</small></div></div>
+  <div class="tw" data-r="3,3"><table class="tbl"><tr><th>Категория UTP</th><th>Скорость</th><th>Частота</th></tr><tr><td>5</td><td>100 Мбит/с</td><td>100 МГц</td></tr><tr><td>5e</td><td>1 Гбит/с</td><td>100 МГц</td></tr><tr><td>6</td><td>1 Гбит/с</td><td>250 МГц</td></tr></table></div>
+  <div data-r="4,6"><div class="pinrow" data-from="4" data-at="4"><h4>T568A</h4><div class="pins">${pinsA.map((p,i)=>pin(i+1,p[0])).join('')}</div></div>
+   <div class="pinrow" data-from="5" data-at="5 6"><h4>T568B</h4><div class="pins">${pinsB.map((p,i)=>pin(i+1,p[0]).replace(i<3||i===5?'class="pinw"':'@@','class="pinw sw"')).join('')}</div></div></div>`,
+ points:['Витая пара: провода скручены попарно, это уменьшает помехи. Стоит в большинстве сетей Ethernet. Разъём RJ-45.','Cat5: 100 Мбит/с, 100 МГц. Cat5e: 1 Гбит/с, 100 МГц. Cat6: 1 Гбит/с, 250 МГц.','T568A и T568B отличаются только тем, что зелёная и оранжевая пары поменяны местами.','Порядок A: бело-зелёный, зелёный, бело-оранжевый, синий, бело-синий, оранжевый, бело-коричневый, коричневый.'],
+ abbr:['UTP','STP','RJ-45','Cat','T568A / T568B','TIA/EIA','EMI'],
+ extra:{t:'Прямой кабель и кроссовер',html:`<ul><li><b>Прямой (straight-through)</b>: оба конца по одной схеме (чаще B–B). Соединяет разные устройства: компьютер с коммутатором, роутер с коммутатором.</li><li><b>Кроссовер (crossover)</b>: один конец A, другой B. Для одинаковых устройств (ПК–ПК, коммутатор–коммутатор). Современные порты умеют Auto-MDI-X и сами меняют пары, так что кроссовер почти не нужен.</li><li>Для Fast Ethernet (100 Мбит/с) работают 2 пары (контакты 1, 2, 3, 6), для Gigabit — все 4 пары.</li><li>Cat6 поддерживает и 10 Гбит/с, но только до ~55 м; Cat6a — 10 Гбит/с на полные 100 м.</li></ul>`},
+ quiz:[
+  Q('Чем отличаются T568A и T568B?','Зелёная и оранжевая пары поменяны местами',['Количеством проводов','Разъёмом','Материалом проводов'],'Остальные цвета (синий, коричневый) на тех же контактах.'),
+  Q('Какая категория UTP работает на 1 Гбит/с и 250 МГц?','Cat6',['Cat5','Cat5e','Cat3'],'Cat5e тоже 1 Гбит/с, но частота у неё 100 МГц.'),
+  Q('Зачем провода в витой паре скручивают?','Чтобы уменьшить помехи',['Чтобы кабель был прочнее','Чтобы увеличить длину сегмента свыше 100 м','Чтобы передавать свет'],'Помеха наводится на оба провода одинаково и компенсируется.')]
+});
+
+/* 8 ---------------------------------------------------------------- */
+SC.push({
+ id:'fiber', t:'Оптоволокно',
+ hook:'Данные светом по тонкому стеклу: из чего оно сделано и чем бывает.',
+ steps:[
+  'Оптоволокно передаёт данные светом по тонкому стеклу. Помехи ему не страшны, расстояния огромные.',
+  'Свет бежит внутри, постоянно отражаясь от границы сердечника и оболочки. Это полное внутреннее отражение.',
+  'Слои снаружи внутрь. Первый: внешняя оболочка, защита от влаги и повреждений.',
+  'Второй: упрочняющий слой (обычно кевлар), чтобы кабель не рвался.',
+  'Третий: буфер, защитное покрытие самого волокна.',
+  'Четвёртый: оболочка волокна. Её материал преломляет свет иначе и не даёт ему выйти.',
+  'Пятый: сердечник. По нему идёт свет.',
+  'Одномодовое: тонкий сердечник, один луч, источник — лазер, очень далеко. Многомодовое: толстый сердечник, много лучей, источник — светодиод, ближе и дешевле.',
+  'Разъёмы: ST закручивается и один из первых; SC очень распространён в LAN и WAN; LC — уменьшенная версия SC; дуплексный LC — два LC вместе, одно волокно на передачу, другое на приём.'],
+ vis:`<div data-r="1,1"><svg viewBox="0 0 360 120" class="wv" role="img" aria-label="Луч света отражается внутри волокна"><rect class="tube" x="10" y="14" width="340" height="92" rx="10"/><rect class="tubec" x="10" y="42" width="340" height="36"/><polyline class="ray" points="12,46 52,74 92,46 132,74 172,46 212,74 252,46 292,74 332,46 348,60"/></svg></div>
+  <div class="split" data-r="2,6"><svg class="fib" viewBox="0 0 200 200" role="img" aria-label="Поперечный разрез оптоволокна">
+    <g data-from="2" data-at="2"><circle class="fj" cx="100" cy="100" r="96" stroke="var(--ink)" stroke-width="1"/></g>
+    <g data-from="3" data-at="3"><circle class="fs" cx="100" cy="100" r="78" stroke="var(--ink)" stroke-width="1"/></g>
+    <g data-from="4" data-at="4"><circle class="fb" cx="100" cy="100" r="60" stroke="var(--ink)" stroke-width="1"/></g>
+    <g data-from="5" data-at="5"><circle class="fc2" cx="100" cy="100" r="40" stroke="var(--ink)" stroke-width="1"/></g>
+    <g data-from="6" data-at="6"><circle class="fo" cx="100" cy="100" r="15" stroke="var(--ink)" stroke-width="1"/></g></svg>
+   <div>
+    <div class="lblr" data-from="2" data-at="2"><i style="background:#e8b030"></i><div><b>1. Внешняя оболочка</b><small>Jacket: защита от влаги и износа</small></div></div>
+    <div class="lblr" data-from="3" data-at="3"><i style="background:#d8cf9a"></i><div><b>2. Упрочняющий слой</b><small>Strength member: кевлар, держит нагрузку на разрыв</small></div></div>
+    <div class="lblr" data-from="4" data-at="4"><i style="background:#6f9be0"></i><div><b>3. Буфер</b><small>Buffer: защита самого стекла</small></div></div>
+    <div class="lblr" data-from="5" data-at="5"><i style="background:#cfe3ff"></i><div><b>4. Оболочка волокна</b><small>Cladding: возвращает свет в сердечник</small></div></div>
+    <div class="lblr" data-from="6" data-at="6"><i style="background:#fff"></i><div><b>5. Сердечник</b><small>Core: по нему идёт свет</small></div></div>
+   </div></div>
+  <div class="split" data-r="7,7">
+   <div class="card"><b>Одномодовое (single-mode)</b><svg class="wv" viewBox="0 0 300 70"><rect class="tube" x="4" y="8" width="292" height="54" rx="8"/><rect class="tubec" x="4" y="30" width="292" height="10"/><polyline class="ray" points="6,35 294,35"/></svg><small>Сердечник тонкий (≈ 9 мкм), один луч. Источник — лазер. Десятки км, дороже. Магистрали, WAN.</small></div>
+   <div class="card"><b>Многомодовое (multi-mode)</b><svg class="wv" viewBox="0 0 300 70"><rect class="tube" x="4" y="8" width="292" height="54" rx="8"/><rect class="tubec" x="4" y="18" width="292" height="34"/><polyline class="ray" points="6,24 40,46 74,24 108,46 142,24 176,46 210,24 244,46 294,28"/><polyline class="ray" points="6,40 60,22 114,46 168,22 222,46 294,30" style="animation-duration:1.4s"/></svg><small>Сердечник толстый (50 или 62,5 мкм), много лучей. Источник — светодиод. До сотен метров, дешевле. Внутри зданий, LAN.</small></div></div>
+  <div class="conns" data-r="8,8">
+   <div class="card"><div class="cn"><i class="rnd"></i></div><b>ST</b><small>закручивается, один из первых</small></div>
+   <div class="card"><div class="cn"><i></i></div><b>SC</b><small>очень распространён в LAN и WAN</small></div>
+   <div class="card"><div class="cn"><i class="sm"></i></div><b>LC</b><small>уменьшенная версия SC</small></div>
+   <div class="card"><div class="cn"><i class="sm"></i><i class="sm"></i></div><b>Дуплексный LC</b><small>два LC вместе: приём и передача</small></div></div>`,
+ points:['Данные передаются светом по тонкому стеклу. Слои снаружи внутрь: внешняя оболочка → упрочняющий слой → буфер → оболочка волокна → сердечник (по нему идёт свет).','Одномодовое: тонкий сердечник, один луч, лазер. Многомодовое: толстый сердечник, много лучей, светодиод.','Разъёмы: ST — закручивается; SC — распространён в LAN и WAN; LC — уменьшенный SC; дуплексный LC — два LC вместе (одно волокно на передачу, другое на приём).'],
+ abbr:['LED','Laser','SMF / MMF','ST','SC','LC','EMI'],
+ extra:{t:'Плюсы и минусы оптоволокна',html:`<ul><li><b>Плюсы:</b> огромная скорость, большие расстояния, не боится электромагнитных помех (EMI), не излучает наружу (труднее подслушать), нет проблемы заземления.</li><li><b>Минусы:</b> дороже в монтаже и оборудовании, хрупкое (сильный изгиб ломает стекло), нужны специальные инструменты для сварки и полировки.</li><li>Один канал по одному волокну идёт в одну сторону, поэтому для Full-Duplex нужна пара волокон (приём и передача). Отсюда и дуплексный разъём.</li><li>Почему свет не вылетает? Сердечник имеет больший показатель преломления, чем оболочка, и на границе происходит полное внутреннее отражение.</li></ul>`},
+ quiz:[
+  Q('Какой источник света у одномодового оптоволокна?','Лазер',['Светодиод','Лампа накаливания','Радиоволны'],'У многомодового — светодиод (LED).'),
+  Q('Какой слой оптоволокна самый внутренний?','Сердечник',['Буфер','Оболочка волокна','Внешняя оболочка'],'Внутри сердечник, по нему и идёт свет.'),
+  Q('Что такое дуплексный LC?','Два LC вместе: одно волокно на передачу, другое на приём',['Закручивающийся разъём','Разъём для витой пары','Увеличенная версия SC'],'ST закручивается, SC — квадратный и распространён, LC — уменьшенный SC.')]
+});
+
+/* 9 ---------------------------------------------------------------- */
+const octs=(ip,mask)=>ip.split('.').map((o,i)=>{const b=bitsOf(+o,8);return `<div class="oc4">`+[...b].map((c,k)=>`<span class="bb ${i*8+k<mask?'n':'h'}">${c}</span>`).join('')+`</div>`}).join('');
+SC.push({
+ id:'addr', t:'Адреса: MAC, IPv4, IPv6, маска',
+ hook:'Три вида адресов, маска подсети и как сократить IPv6.',
+ steps:[
+  'Адреса нужны, чтобы данные нашли получателя. Три вида: MAC, IPv4 и IPv6. Плюс маска подсети.',
+  'MAC — 48 бит, 6 частей в шестнадцатеричной записи. Это «заводской номер» сетевой карты. Первая половина — код производителя, вторая — номер самой карты.',
+  'IPv4 — 32 бита, 4 части в десятичной записи, каждая от 0 до 255. Это «почтовый адрес» устройства в сети, он может меняться.',
+  'IPv6 — 128 бит, 8 частей в шестнадцатеричной записи. Адресов практически бесконечно.',
+  'Маска подсети — 32 бита: сначала единицы, потом нули. Единицы показывают, где в IP номер сети, а нули — номер устройства. Коротко пишут /24: это 24 единицы.',
+  'Сокращение IPv6, правило 1: нули в начале каждой части можно убрать. 0db8 превращается в db8, 0042 в 42, 0000 в 0.',
+  'Правило 2: несколько подряд идущих нулевых частей заменяют на двойное двоеточие. Но только один раз за весь адрес.',
+  'Итог: MAC — заводской номер карты, задан производителем. IP — почтовый адрес в сети, назначается и может меняться.'],
+ vis:`<div data-r="1,1"><div class="oct-row"><div class="oct c1"><b>00</b><small>OUI</small></div><div class="oct c1"><b>1A</b><small>OUI</small></div><div class="oct c1"><b>2B</b><small>OUI</small></div><div class="oct c2"><b>3C</b><small>NIC</small></div><div class="oct c2"><b>4D</b><small>NIC</small></div><div class="oct c2"><b>5E</b><small>NIC</small></div></div>
+   <div class="brk"><span class="c1">производитель (24 бита)</span><span class="c2">номер карты (24 бита)</span></div>
+   <div class="chips" style="margin-top:12px"><span class="chip">48 бит</span><span class="chip">6 байт</span><span class="chip">12 hex-цифр</span><span class="chip">00:1A:2B:3C:4D:5E</span></div></div>
+  <div data-r="2,2"><div class="oct-row">${'192.168.1.10'.split('.').map((o,i)=>`<div class="oct c${i<3?2:1}"><b>${o}</b><small>${bitsOf(+o,8)}</small></div>`).join('<b>.</b>')}</div>
+   <div class="chips" style="margin-top:12px"><span class="chip">32 бита</span><span class="chip">4 октета по 8 бит</span><span class="chip">каждый 0–255</span></div>
+   <p class="note"><b>Пример перевода:</b> 192 = 128 + 64 = 11000000. 168 = 128 + 32 + 8 = 10101000. 10 = 8 + 2 = 00001010.</p></div>
+  <div data-r="3,3"><div class="v6"><span>2001</span>:<span>0db8</span>:<span>0000</span>:<span>0000</span>:<span>0000</span>:<span>ff00</span>:<span>0042</span>:<span>8329</span></div>
+   <div class="chips" style="margin-top:12px"><span class="chip">128 бит</span><span class="chip">8 частей по 16 бит</span><span class="chip">каждая 4 hex-цифры</span></div></div>
+  <div data-r="4,4"><div class="legend"><span><i style="background:var(--c-bl)"></i>сеть (единицы)</span><span><i style="background:var(--c-or)"></i>устройство (нули)</span></div>
+   <div class="bits">${octs('255.255.255.0',24)}</div><p class="big" style="margin:6px 0">255.255.255.0 = /24</p>
+   <div class="tw"><table class="tbl"><tr><th>IP</th><td class="mono">192.168.<b>1</b>.<b>10</b></td></tr><tr><th>Маска</th><td class="mono">255.255.255.0 (/24)</td></tr><tr><th>Сеть</th><td class="mono">192.168.1.0</td></tr><tr><th>Устройств</th><td class="mono">254 (от .1 до .254)</td></tr></table></div></div>
+  <div data-r="5,5"><p>Было:</p><div class="v6"><span>2001</span>:<span class="z">0db8</span>:<span class="z">0000</span>:<span class="z">0000</span>:<span class="z">0000</span>:<span>ff00</span>:<span class="z">0042</span>:<span>8329</span></div>
+   <p>Убираем нули в начале:</p><div class="v6"><span>2001</span>:<span>db8</span>:<span>0</span>:<span>0</span>:<span>0</span>:<span>ff00</span>:<span>42</span>:<span>8329</span></div></div>
+  <div data-r="6,6"><div class="v6"><span>2001</span>:<span>db8</span>:<span class="z">0</span>:<span class="z">0</span>:<span class="z">0</span>:<span>ff00</span>:<span>42</span>:<span>8329</span></div>
+   <p>Три нулевые части подряд меняем на <b class="mono">::</b></p><div class="big">2001:db8::ff00:42:8329</div>
+   <p class="note"><b>Только один раз!</b> Иначе по записи не понять, сколько нулей на месте каждого ::.</p></div>
+  <div class="tw" data-r="7,7"><table class="tbl"><tr><th>Адрес</th><th>Длина</th><th>Запись</th><th>Пример</th></tr><tr><td>MAC</td><td>48 бит, 6 частей</td><td>шестнадцатеричная</td><td class="mono">00:1A:2B:3C:4D:5E</td></tr><tr><td>IPv4</td><td>32 бита, 4 части</td><td>десятичная</td><td class="mono">192.168.1.10</td></tr><tr><td>IPv6</td><td>128 бит, 8 частей</td><td>шестнадцатеричная</td><td class="mono">2001:db8::ff00:42:8329</td></tr></table></div>`,
+ points:['MAC: 48 бит, 6 частей, hex, «заводской номер» карты. IPv4: 32 бита, 4 части, десятичная. IPv6: 128 бит, 8 частей, hex.','IP — «почтовый адрес» устройства, может меняться. Маска (32 бита): сначала единицы, потом нули; /24 — 24 единицы.','IPv6: 1) убрать ведущие нули в каждой части; 2) подряд идущие нулевые части заменить на :: (только один раз).'],
+ abbr:['MAC','OUI','IPv4','IPv6','Hex','Subnet mask','CIDR','Broadcast'],
+ tool:'subnet',
+ extra:{t:'Особые и частные адреса',html:`<ul><li><b>Частные (private) IPv4:</b> 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. В интернете не маршрутизируются, в домашних сетях используются именно они (через NAT).</li><li><b>127.0.0.1</b> — loopback («я сам»). <b>169.254.x.x</b> — link-local (когда DHCP не ответил). <b>255.255.255.255</b> — широковещание всем.</li><li>В каждой подсети два адреса заняты: <b>адрес сети</b> (все биты хоста 0) и <b>широковещательный</b> (все биты хоста 1). Поэтому устройств: 2<sup>(32−префикс)</sup> − 2. Для /24 это 254, для /26 — 62, для /30 — 2.</li><li><b>IPv6:</b> link-local начинается с fe80::/10, loopback ::1, глобальные адреса из 2000::/3. Широковещания в IPv6 нет, вместо него multicast.</li><li>Чтобы узнать, в одной ли сети два адреса, сделай логическое И (AND) адреса с маской и сравни результаты. Это и считает калькулятор ниже.</li></ul>`},
+ quiz:[
+  Q('Сколько бит в адресе IPv6?','128',['32','48','64'],'MAC — 48, IPv4 — 32, IPv6 — 128.'),
+  Q('Как правильно сократить 2001:0db8:0000:0000:0000:ff00:0042:8329?','2001:db8::ff00:42:8329',['2001:db8::ff00::42:8329','2001:0db8::ff00:0042:8329','2001:db8:0:ff00:42:8329'],'Ведущие нули убираем, три нулевых части подряд заменяем одним :: (один раз!).'),
+  Q('Что показывает маска /24?','Первые 24 бита адреса — номер сети',['Адрес состоит из 24 бит','В сети 24 устройства','Последние 24 бита — номер сети'],'/24 = 255.255.255.0: 24 единицы подряд, остальные 8 бит — номер устройства.'),
+  Q('Что такое MAC-адрес?','«Заводской номер» сетевой карты (48 бит)',['Адрес устройства в интернете, выдаётся провайдером','Адрес сайта','Номер порта программы'],'IP — «почтовый адрес» и может меняться, а MAC зашит производителем.')]
+});
+
+/* 10 --------------------------------------------------------------- */
+SC.push({
+ id:'dhcp', t:'Статика, динамика, link-local, DNS, ICMP',
+ hook:'Откуда у устройства берётся адрес и как сайт «находится» по имени.',
+ steps:[
+  'Как устройство получает IP-адрес, как находит сайт по имени и как проверить связь.',
+  'Статическая адресация — IP прописывают вручную. Динамическая — IP автоматически выдаёт DHCP-сервер.',
+  'DHCP, шаг 1: Discover. Новое устройство кричит на всю сеть: «Есть тут DHCP-сервер?»',
+  'Шаг 2: Offer. Сервер отвечает: «Предлагаю адрес 192.168.1.50».',
+  'Шаг 3: Request. Клиент: «Беру этот адрес».',
+  'Шаг 4: Acknowledge. Сервер подтверждает и выдаёт также маску, шлюз, DNS и срок аренды. Первые буквы дают слово DORA.',
+  'Link-local — адрес для общения только внутри своей локальной сети. IPv4 берёт его (169.254.x.x), если не получил обычный адрес. У IPv6 он (начинается с fe80) должен быть всегда.',
+  'DNS — «телефонная книга»: превращает имя сайта в IP-адрес. Без DNS пришлось бы помнить цифры.',
+  'ICMP — служебные сообщения и сообщения об ошибках. На нём работает команда ping: отправил Echo Request, получил Echo Reply.'],
+ vis:`<div class="cards" data-r="1,1"><div class="card" data-from="1" style="border-top:5px solid var(--c-br)"><b>Статическая</b><small>IP, маску, шлюз и DNS вводят вручную. Для серверов, принтеров, роутеров. Риск: два устройства с одним IP.</small></div><div class="card" data-from="1" style="border-top:5px solid var(--c-gr)"><b>Динамическая</b><small>DHCP-сервер выдаёт всё сам на время (аренда, lease). Для обычных компьютеров и телефонов.</small></div></div>
+  <div data-r="2,5">${seq('Клиент','DHCP-сервер',[['r','DISCOVER','«есть тут DHCP?» (всем, broadcast)',2],['l','OFFER','«предлагаю 192.168.1.50»',3],['r','REQUEST','«беру .50»',4],['l','ACK','«твой на 24 ч + маска, шлюз, DNS»',5]])}</div>
+  <div class="cards" data-r="6,6"><div class="card" style="border-top:5px solid var(--c-or)"><b>IPv4: 169.254.x.x</b><small>берётся сам, если DHCP не ответил (APIPA). Только для общения с соседями по LAN.</small></div><div class="card" style="border-top:5px solid var(--c-bl)"><b>IPv6: fe80::</b><small>есть у каждого интерфейса всегда, независимо от других адресов.</small></div></div>
+  <div data-r="7,7">${seq('Клиент','DNS-сервер',[['r','example.com ?','«какой IP у этого имени?»',7],['l','93.184.216.34','«вот»',7,'',0.9]])}<p class="note">Браузер получил IP и только после этого открывает соединение с сайтом.</p></div>
+  <div data-r="8,8">${seq('Твой ПК','8.8.8.8',[['r','Echo Request','ping 8.8.8.8',8],['l','Echo Reply','time=24 ms, TTL=117',8,'',0.9]])}<p class="note">Ответ пришёл — связь есть. Время в мс — задержка.</p></div>`,
+ points:['Статическая адресация — IP вручную. Динамическая — IP выдаёт DHCP-сервер.','Link-local — адрес только внутри своей LAN. IPv4 (169.254.x.x) берёт, если не получил обычный. IPv6 (fe80) должен быть всегда.','DNS — превращает имя сайта в IP («телефонная книга»). ICMP — служебные сообщения и ошибки, на нём работает ping.'],
+ abbr:['DHCP','DORA','DNS','ICMP','APIPA','Link-local','Gateway','ARP','NAT','TTL'],
+ extra:{t:'Что ещё стоит знать: ARP и NAT',html:`<ul><li><b>Что выдаёт DHCP:</b> IP-адрес, маску, шлюз по умолчанию, адреса DNS-серверов, срок аренды. Порты UDP 67 (сервер), 68 (клиент). Поэтому в таблице портов DHCP — «67 и 68».</li><li><b>ARP:</b> знаю IP соседа, а кадру нужен MAC. Спрашиваю широковещательно: «У кого 192.168.1.1?». Владелец отвечает своим MAC. Результат кешируется.</li><li><b>NAT:</b> дома у всех 192.168.x.x, а в интернет все выходят под одним публичным адресом. Роутер подменяет адреса и запоминает соответствия.</li><li><b>Шлюз по умолчанию:</b> всё, что не из твоей сети, уходит на него. Нет шлюза — нет интернета.</li><li><b>DNS-запись:</b> имя → IPv4 (запись A), имя → IPv6 (запись AAAA).</li></ul>`},
+ quiz:[
+  Q('Какой протокол автоматически выдаёт IP-адрес?','DHCP',['DNS','ICMP','FTP'],'DHCP — динамическая настройка узла. DNS переводит имена в IP.'),
+  Q('Что означает адрес 169.254.x.x на компьютере?','Не получен адрес от DHCP, компьютер взял link-local',['Адрес выдан провайдером','Это адрес роутера','Это публичный адрес'],'Так называемый APIPA: работать можно только внутри локальной сети.'),
+  Q('На каком протоколе работает ping?','ICMP',['TCP','DNS','DHCP'],'Echo Request и Echo Reply — сообщения ICMP.'),
+  Q('Что делает DNS?','Превращает имя сайта в IP-адрес',['Выдаёт IP устройствам','Шифрует трафик','Находит MAC-адрес'],'«Телефонная книга» интернета.')]
+});
+
+/* 11 --------------------------------------------------------------- */
+SC.push({
+ id:'tcpudp', t:'Транспортный уровень: TCP и UDP',
+ hook:'Заказное письмо против листовки: надёжность или скорость.',
+ steps:[
+  'Транспортный уровень доставляет данные от программы на одном устройстве до программы на другом. Два главных протокола: TCP и UDP.',
+  'TCP — как заказное письмо с уведомлением: надёжно, по порядку, без искажений. UDP — бросил листовку и пошёл: быстро, но без гарантий.',
+  'TCP начинается с рукопожатия. Шаг 1: SYN — «давай соединимся, мой номер такой-то».',
+  'Шаг 2: SYN-ACK — «давай, мой номер такой-то, твой принял».',
+  'Шаг 3: ACK — «принял». Соединение установлено, можно передавать данные.',
+  'Данные идут пронумерованными частями, на каждую приходит подтверждение. Часть потерялась — отправитель не дождался ACK и отправил её снова.',
+  'Закрытие: каждая сторона присылает FIN, и каждую подтверждают ACK.',
+  'UDP: просто отправляет датаграммы. Нет соединения, нет подтверждений. Часть потерялась или пришла не по порядку — никто не заметит.',
+  'Итог: TCP — сайты, почта, файлы. UDP — видеозвонки, онлайн-игры, где свежесть важнее полноты.'],
+ vis:`<div class="cards" data-r="1,1"><div class="card" data-from="1" style="border-top:5px solid var(--c-gr)"><b>TCP</b><small>заказное письмо с уведомлением о вручении</small></div><div class="card" data-from="1" style="border-top:5px solid var(--c-or)"><b>UDP</b><small>бросил листовку и пошёл</small></div></div>
+  <div data-r="2,4">${seq('Клиент','Сервер',[['r','SYN','seq=100',2],['l','SYN-ACK','seq=300, ack=101',3],['r','ACK','ack=301 · соединение готово',4]])}</div>
+  <div data-r="5,5">${seq('Отправитель','Получатель',[['r','DATA №1','',5],['l','ACK','принял №1',5,'',0.6],['r','DATA №2','',5,'lost',1.2],['r','DATA №2 (повтор)','нет ACK → отправил снова',5,'',1.8],['l','ACK','принял №2',5,'',2.4]])}</div>
+  <div data-r="6,6">${seq('Клиент','Сервер',[['r','FIN','«я закончил»',6],['l','ACK','',6,'',0.5],['l','FIN','«я тоже»',6,'',1],['r','ACK','соединение закрыто',6,'',1.5]])}</div>
+  <div data-r="7,7"><div class="flowt">UDP: поток датаграмм</div><div class="dg"><div class="dgm s">1</div><div class="dgm s">2</div><div class="dgm x">3</div><div class="dgm s">4</div><div class="dgm w">6</div><div class="dgm w">5</div></div><p class="note">Датаграмма 3 потеряна, 5 и 6 пришли в другом порядке. UDP об этом не знает и ничего не повторяет.</p></div>
+  <div class="tw" data-r="8,8"><table class="tbl"><tr><th></th><th>TCP</th><th>UDP</th></tr><tr><td>Идея</td><td>заказное письмо с уведомлением</td><td>бросил листовку и пошёл</td></tr><tr><td>Плюсы</td><td>надёжно, по порядку, без искажений</td><td>быстро, мало задержек и нагрузки</td></tr><tr><td>Минусы</td><td>медленнее, есть задержки</td><td>нет гарантии доставки и порядка</td></tr><tr><td>Где нужен</td><td>сайты, почта, файлы</td><td>видеозвонки, онлайн-игры</td></tr></table></div>`,
+ points:['Транспортный уровень доставляет данные от программы на одном устройстве до программы на другом.','TCP: надёжно, по порядку, без искажений; медленнее, есть задержки. Сайты, почта, файлы.','UDP: быстро, мало задержек и нагрузки; нет гарантии доставки и порядка. Видеозвонки, онлайн-игры.'],
+ abbr:['TCP','UDP','SYN','FIN','ACK','Handshake'],
+ extra:{t:'Чем ещё отличаются',html:`<ul><li><b>Соединение:</b> TCP — с установлением (connection-oriented), UDP — без (connectionless).</li><li><b>Заголовок:</b> у TCP минимум 20 байт, у UDP всего 8. Поэтому UDP «легче».</li><li><b>Управление потоком и перегрузкой:</b> TCP умеет притормозить отправителя, если получатель не успевает (окно). У UDP такого нет.</li><li><b>PDU:</b> у TCP — сегмент, у UDP — датаграмма.</li><li>DNS и DHCP обычно используют UDP: запрос и ответ короткие, быстрее и дешевле, чем открывать соединение. Если нужно, приложение само проверяет доставку.</li></ul>`},
+ quiz:[
+  Q('Какой протокол использует трёхстороннее рукопожатие?','TCP',['UDP','ICMP','DNS'],'SYN → SYN-ACK → ACK.'),
+  Q('Для чего лучше подходит UDP?','Видеозвонки и онлайн-игры',['Передача файлов','Отправка почты','Открытие сайтов с паролем'],'Там важнее скорость, чем идеальная доставка каждого кусочка.'),
+  Q('Что делает TCP, если не пришло подтверждение?','Отправляет данные заново',['Сдаётся и закрывает программу','Игнорирует','Переходит на UDP'],'Потерянная часть повторяется, пока не придёт ACK.')]
+});
+
+/* 12 --------------------------------------------------------------- */
+const PORTS=[['DNS',53,'Domain Name System'],['HTTP',80,'HyperText Transfer Protocol'],['HTTPS',443,'HTTP Secure'],['SSH',22,'Secure Shell'],['Telnet',23,'Teletype Network'],['RDP',3389,'Remote Desktop Protocol'],['SMTP',25,'Simple Mail Transfer Protocol'],['POP3',110,'Post Office Protocol v3'],['IMAP',143,'Internet Message Access Protocol'],['FTP','20 и 21','File Transfer Protocol'],['DHCP','67 и 68','Dynamic Host Configuration Protocol'],['NetBIOS','137–139','Network Basic Input/Output System'],['LDAP',389,'Lightweight Directory Access Protocol']];
+const prow=(i,cls)=>`<tr${cls?` class="${cls}"`:''}><td><b>${PORTS[i][0]}</b></td><td class="mono">${PORTS[i][1]}</td><td>${PORTS[i][2]}</td></tr>`;
+SC.push({
+ id:'ports', t:'Порты',
+ hook:'IP — адрес дома, порт — номер квартиры. Какие номера нужно знать наизусть.',
+ steps:[
+  'Порты: зачем они нужны и какие номера нужно знать наизусть.',
+  'Порт — номер, по которому система понимает, какой программе отдать данные. IP — адрес дома, порт — номер квартиры.',
+  'Один компьютер может одновременно быть и веб-сервером, и почтовым сервером. IP один, а порты разные. Порты есть и у TCP, и у UDP.',
+  'Диапазоны. 0–1023 — общеизвестные (стандартные службы). 1024–49151 — зарегистрированные (для приложений). 49152–65535 — динамические (временные, для клиента).',
+  'Группа «Интернет»: 53 DNS, 80 HTTP, 443 HTTPS. Сначала выучи именно их.',
+  'Удалённый доступ: 22 SSH (защищённый), 23 Telnet (незащищённый), 3389 RDP.',
+  'Почта: 25 SMTP (отправка), 110 POP3 и 143 IMAP (получение). Файлы: 20 и 21 FTP.',
+  'Управление сетью: 67 и 68 DHCP, 137–139 NetBIOS. Каталоги пользователей: 389 LDAP.',
+  'Как это выглядит на деле: клиент берёт случайный динамический порт, например 50432, и стучится на сервер 93.184.216.34, порт 443. Пара «IP:порт» называется сокетом.'],
+ vis:`<div data-r="1,2"><div class="roof" data-from="1">Сервер · 192.168.1.5</div><div class="build" data-from="1">${[22,25,53,80,110,143,443,3389].map(n=>`<div class="door ${[80,443,22].includes(n)?'open':''}">${n}</div>`).join('')}</div><p class="note" data-from="2">Светятся порты, на которых «жильцы дома». Остальные закрыты и ничего не отвечают.</p></div>
+  <div data-r="3,3"><div class="rng"><div style="background:var(--c-gr)"><b>0–1023</b>общеизвестные, стандартные службы</div><div style="background:var(--c-bl)"><b>1024–49151</b>зарегистрированные, для приложений</div><div style="background:var(--c-br)"><b>49152–65535</b>динамические, временные, для клиента</div></div><p class="note">Всего 65 536 портов (число из 16 бит).</p></div>
+  <div class="tw" data-r="4,7"><table class="tbl"><tr><th>Группа</th><th>Порты</th></tr>
+   <tr data-from="4" data-at="4"><td>Интернет</td><td>53 DNS, 80 HTTP, 443 HTTPS</td></tr>
+   <tr data-from="5" data-at="5"><td>Удалённый доступ</td><td>22 SSH (защищённый), 23 Telnet (незащищённый), 3389 RDP</td></tr>
+   <tr data-from="6" data-at="6"><td>Почта</td><td>25 SMTP (отправка), 110 POP3 и 143 IMAP (получение)</td></tr>
+   <tr data-from="6" data-at="6"><td>Файлы</td><td>20 и 21 FTP</td></tr>
+   <tr data-from="7" data-at="7"><td>Управление сетью</td><td>67 и 68 DHCP, 137–139 NetBIOS</td></tr>
+   <tr data-from="7" data-at="7"><td>Каталоги пользователей</td><td>389 LDAP</td></tr></table></div>
+  <div data-r="8,8">${seq('192.168.1.10:50432','93.184.216.34:443',[['r','запрос страницы','клиент: порт из динамического диапазона',8],['l','страница','сервер: порт 443 (HTTPS)',8,'',0.9]])}</div>`,
+ points:['Порт — номер, по которому система понимает, какой программе отдать данные. IP — адрес дома, порт — номер квартиры.','Диапазоны: 0–1023 общеизвестные; 1024–49151 зарегистрированные; 49152–65535 динамические.','Интернет: 53 DNS, 80 HTTP, 443 HTTPS. Удалённый доступ: 22 SSH, 23 Telnet, 3389 RDP. Почта: 25 SMTP, 110 POP3, 143 IMAP. Файлы: 20/21 FTP. Сеть: 67/68 DHCP, 137–139 NetBIOS. Каталоги: 389 LDAP.'],
+ abbr:['Port','IANA','Socket','HTTP','HTTPS','TLS','DNS','SMTP','POP3','IMAP','FTP','SSH','Telnet','RDP','DHCP','NetBIOS','LDAP'],
+ tool:'ports',
+ extra:{t:'Как запомнить порты',html:`<ul><li><b>Парами:</b> 20/21 FTP (данные/команды), 67/68 DHCP (сервер/клиент), 80/443 HTTP/HTTPS (открыто/защищённо), 22/23 SSH/Telnet (защищённый/нет).</li><li><b>Почта:</b> 25 — <i>с</i>ейчас отправляю (SMTP), 110 и 143 — получаю (POP3, IMAP). IMAP чуть больше и умнее.</li><li>Порт 3389 — запомни «три-три-восемь-девять»: RDP, удалённый рабочий стол Windows.</li><li>Один порт TCP и тот же номер UDP — разные порты. DNS использует и UDP 53 (обычно), и TCP 53 (большие ответы).</li><li>Закрытый порт на файрволе — частая причина «не подключается».</li></ul>`},
+ quiz:[
+  Q('Какой порт у HTTPS?','443',['80','22','53'],'80 — HTTP, 443 — HTTPS.'),
+  Q('Какой протокол использует порт 22?','SSH',['Telnet','RDP','FTP'],'Telnet — 23 (небезопасный), RDP — 3389, FTP — 20/21.'),
+  Q('Какой диапазон портов называется динамическим?','49152–65535',['0–1023','1024–49151','0–255'],'Эти порты клиент выбирает временно для соединения.'),
+  Q('Какие порты использует DHCP?','67 и 68',['20 и 21','137–139','110 и 143'],'67 — сервер, 68 — клиент.')]
+});
+
+/* 13 --------------------------------------------------------------- */
+SC.push({
+ id:'router', t:'Настройка беспроводного маршрутизатора',
+ hook:'Пять шагов в правильном порядке и чем отличаются 2,4 и 5 ГГц.',
+ steps:[
+  'Настройка Wi-Fi роутера идёт по порядку: сетевой режим, имя сети (SSID), канал, режим безопасности, пароль.',
+  'Шаг 1. Сетевой режим: какие стандарты Wi-Fi поддерживать (b, g, n, ac, ax).',
+  'Шаг 2. SSID — название Wi-Fi, которое ты видишь в списке сетей.',
+  'Шаг 3. Канал: частота внутри диапазона. Если рядом много сетей, выбери менее занятый.',
+  'Шаг 4. Режим безопасности: шифрование. Лучше WPA2 или WPA3, а не устаревший WEP.',
+  'Шаг 5. Пароль для подключения к сети.',
+  'Частотный диапазон: 2,4 ГГц достаёт дальше и лучше проходит стены, но медленнее. 5 ГГц быстрее, но радиус меньше. Скорость передачи — максимальная пропускная способность канала.',
+  'В диапазоне 2,4 ГГц каналы 1, 6 и 11 не перекрываются, поэтому их выбирают чаще всего.'],
+ vis:`<div class="mock" data-r="1,5">
+   <div class="mrow" data-from="1" data-at="1"><label><span class="n">1</span>Сетевой режим</label><div class="fv">802.11 b/g/n/ac/ax</div></div>
+   <div class="mrow" data-from="2" data-at="2"><label><span class="n">2</span>Имя сети (SSID)</label><div class="fv">HomeNet</div></div>
+   <div class="mrow" data-from="3" data-at="3"><label><span class="n">3</span>Канал</label><div class="fv">Авто / 1 / 6 / 11</div></div>
+   <div class="mrow" data-from="4" data-at="4"><label><span class="n">4</span>Режим безопасности</label><div class="fv">WPA2-Personal (AES)</div></div>
+   <div class="mrow" data-from="5" data-at="5"><label><span class="n">5</span>Пароль</label><div class="fv">••••••••••••</div></div></div>
+  <div data-r="6,6" class="split"><div class="card"><b>2,4 ГГц</b><div class="meter"><span>Дальность</span><i style="width:85%"></i></div><div class="meter"><span>Скорость</span><i class="o" style="width:45%"></i></div><small>лучше проходит стены; много помех (микроволновки, Bluetooth, соседи)</small></div>
+   <div class="card"><b>5 ГГц</b><div class="meter"><span>Дальность</span><i style="width:50%"></i></div><div class="meter"><span>Скорость</span><i class="o" style="width:90%"></i></div><small>быстрее и свободнее, но слабее сквозь стены</small></div></div>
+  <div data-r="7,7"><div class="chs">${Array.from({length:13},(_,i)=>`<div class="${[1,6,11].includes(i+1)?'g':''}">${i+1}</div>`).join('')}</div><p class="note">Соседние каналы 2,4 ГГц перекрываются по частоте. Не перекрываются только 1, 6 и 11 (зелёные). В США доступны каналы 1–11, в Европе и России 1–13.</p></div>`,
+ points:['Порядок: сетевой режим → имя сети (SSID) → канал → режим безопасности → пароль.','SSID — название Wi-Fi, которое видно в списке.','Диапазон: 2,4 ГГц (дальше достаёт) или 5 ГГц (быстрее). Скорость передачи — максимальная пропускная способность канала.'],
+ abbr:['SSID','WPA2 / WPA3','WEP','GHz','Wi-Fi 4/5/6','IEEE'],
+ extra:{t:'Безопасность без лишних слов',html:`<ul><li>Режим безопасности по возрастанию надёжности: открытая сеть (нет защиты) → WEP (взламывается за минуты) → WPA → <b>WPA2</b> (AES) → <b>WPA3</b>.</li><li>Пароль WPA2: от 8 до 63 символов. Чем длиннее, тем лучше.</li><li>Скрытие SSID — не защита, лишь неудобство. Фильтрация по MAC — тоже слабая мера.</li><li><b>Mixed mode</b> (b/g/n) позволяет подключаться и старым устройствам, но замедляет сеть.</li><li>Смени заводские логин и пароль администратора роутера.</li></ul>`},
+ quiz:[
+  Q('Какой правильный порядок настройки?','Сетевой режим → SSID → канал → безопасность → пароль',['Пароль → SSID → канал → режим → безопасность','SSID → пароль → канал → режим → безопасность','Канал → пароль → SSID → безопасность → режим'],'Именно этот порядок в конспекте.'),
+  Q('Что такое SSID?','Название Wi-Fi сети',['Пароль сети','Номер канала','MAC-адрес роутера'],'То, что ты выбираешь в списке доступных сетей.'),
+  Q('Какой диапазон лучше подойдёт, если нужна максимальная дальность?','2,4 ГГц',['5 ГГц','Никакой, дальность одинакова','Только оптоволокно'],'2,4 ГГц достаёт дальше, 5 ГГц быстрее.')]
+});
+
+/* 14 --------------------------------------------------------------- */
+const CONN=[
+ ['DSL','медный телефонный провод','голос и данные идут на разных частотах','до ≈ 24 Мбит/с (ADSL), до ≈ 100 (VDSL)'],
+ ['Кабельный','коаксиальный (телевизионный) кабель','среда общая для многих абонентов, скорость делится','до ≈ 1 Гбит/с'],
+ ['Оптоволоконный','свет по оптоволокну','самый быстрый и стабильный, симметричный','1 Гбит/с и выше'],
+ ['Беспроводной','радиосигнал','дальность зависит от частоты','зависит от канала и расстояния'],
+ ['Спутниковый','через спутник','приём 10 Мбит/с и более, отдача примерно в 10 раз меньше; большая задержка','≈ 10+ Мбит/с на приём'],
+ ['Сотовый','мобильная сеть','раздача с телефона (модем-режим, hotspot)','4G LTE / 5G']];
+SC.push({
+ id:'wan', t:'Типы подключения к интернету',
+ hook:'Шесть способов добраться до провайдера и чем они отличаются.',
+ steps:[
+  'Шесть типов подключения к интернету. Различаются тем, по чему идёт сигнал.',
+  'DSL — по медному телефонному проводу. Голос и данные идут на разных частотах.',
+  'Кабельный — по коаксиальному (телевизионному) кабелю.',
+  'Оптоволоконный — свет по оптоволокну. Самый быстрый.',
+  'Беспроводной — радиосигнал. Дальность зависит от частоты.',
+  'Спутниковый — через спутник. Приём 10 Мбит/с и более, отдача примерно в 10 раз меньше.',
+  'Сотовый — мобильная сеть, раздача с телефона.'],
+ vis:`<div class="conn6">`+CONN.map((c,i)=>`<div class="card" data-from="${i+1}" data-at="${i+1}"><b>${c[0]}</b><small><b style="font:600 .85rem var(--f-mono);display:inline">Среда:</b> ${c[1]}</small><small>${c[2]}</small><small class="mono" style="margin-top:4px">${c[3]}</small></div>`).join('')+`</div>`,
+ points:['DSL — медный телефонный провод; голос и данные на разных частотах.','Кабельный — коаксиальный (телевизионный) кабель. Оптоволоконный — свет по оптоволокну.','Беспроводной — радиосигнал; дальность зависит от частоты. Спутниковый — через спутник, приём 10 Мбит/с и более, отдача примерно в 10 раз меньше. Сотовый — мобильная сеть, раздача с телефона.'],
+ abbr:['DSL','ADSL','DOCSIS','FTTH','ISP','LTE'],
+ extra:{t:'Как выбрать и какие подвохи',html:`<ul><li><b>Спутник:</b> геостационарный спутник на высоте ≈ 36 000 км даёт задержку порядка 500–700 мс, из-за чего плохо идут игры и звонки. Низкоорбитальные системы (например, Starlink) дают десятки мс.</li><li><b>DSL:</b> скорость падает с расстоянием до станции провайдера.</li><li><b>Кабельный:</b> вечером медленнее, когда подключены все соседи.</li><li><b>Сотовый:</b> зависит от покрытия и тарифа, часто есть лимит трафика.</li><li>Выбор «по уму»: оптоволокно, если проведено; кабельный или DSL, если нет; сотовый или спутник там, где нет проводов.</li></ul>`},
+ quiz:[
+  Q('По какому кабелю идёт интернет в DSL?','По медному телефонному проводу',['По коаксиальному кабелю','По оптоволокну','По витой паре Cat6'],'Голос и данные разнесены по частотам.'),
+  Q('Какое подключение использует телевизионный коаксиальный кабель?','Кабельное',['DSL','Спутниковое','Сотовое'],'Часто это же кабель кабельного ТВ.'),
+  Q('Что верно про спутниковый интернет по конспекту?','Приём от 10 Мбит/с, отдача примерно в 10 раз меньше',['Скорость отдачи в 10 раз больше приёма','Идёт по телефонному проводу','Всегда быстрее оптоволокна'],'Асимметричный канал с большой задержкой.')]
+});
+
+/* 15 --------------------------------------------------------------- */
+const TR=[
+ ['Не горят индикаторы сетевой карты','кабель, порт, сама карта'],
+ ['Не подключается по SSH','включён ли SSH, не закрыт ли порт 22'],
+ ['Устройство не видит роутер','включён ли Wi-Fi, расстояние, диапазон'],
+ ['Удалённое устройство не отвечает на ping','включено ли оно, IP-настройки, брандмауэр'],
+ ['Нет выхода в интернет','кабель или Wi-Fi, IP-адрес, шлюз, DNS']];
+SC.push({
+ id:'trouble', t:'Частые сетевые проблемы',
+ hook:'Что проверять в первую очередь и как искать неисправность по шагам.',
+ steps:[
+  'Диагностика: пять типичных поломок и порядок проверки.',
+  'Главный метод: идти снизу вверх по уровням. Сначала кабель и индикаторы, потом адрес, потом имя, потом программа.',
+  'Не горят индикаторы сетевой карты — проверь кабель, порт, саму карту. Это физический уровень.',
+  'Не подключается по SSH — включён ли сервис SSH и не закрыт ли порт 22 (файрвол).',
+  'Устройство не видит роутер — включён ли Wi-Fi, расстояние до роутера и диапазон.',
+  'Удалённое устройство не отвечает на ping — включено ли оно, правильные ли IP-настройки, не блокирует ли брандмауэр.',
+  'Нет выхода в интернет — проверь кабель или Wi-Fi, IP-адрес, шлюз и DNS.',
+  'Лесенка ping: по порядку проверяй всё дальше от себя. Где перестало работать, там и проблема.'],
+ vis:`<div class="tw" data-r="1,6"><table class="tbl"><tr><th>Проблема</th><th>Что проверить в первую очередь</th></tr>`+TR.map((r,i)=>`<tr data-at="${i+2}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`</table></div>
+  <div class="ladder" data-r="7,7">
+   <div><b class="n">1</b><span><code>ping 127.0.0.1</code><small>Ошибка: сломан сетевой стек самого компьютера (L3–L4).</small></span></div>
+   <div><b class="n">2</b><span><code>ping свой IP</code><small>Ошибка: проблема с сетевой картой или драйвером.</small></span></div>
+   <div><b class="n">3</b><span><code>ping шлюз (роутер)</code><small>Ошибка: кабель, Wi-Fi, IP/маска, роутер выключен.</small></span></div>
+   <div><b class="n">4</b><span><code>ping 8.8.8.8</code><small>Ошибка: проблема у провайдера или на роутере (нет выхода наружу).</small></span></div>
+   <div><b class="n">5</b><span><code>ping example.com</code><small>Если 4 работает, а 5 нет: не работает DNS.</small></span></div></div>`,
+ points:['Не горят индикаторы карты → кабель, порт, карта.','Не подключается по SSH → включён ли SSH, не закрыт ли порт 22.','Устройство не видит роутер → включён ли Wi-Fi, расстояние, диапазон.','Не отвечает на ping → включено ли, IP-настройки, брандмауэр.','Нет интернета → кабель или Wi-Fi, IP-адрес, шлюз, DNS.'],
+ abbr:['ping','ipconfig','traceroute','Firewall','Loopback','Gateway','DNS','SSH'],
+ extra:{t:'Команды для диагностики',html:`<ul><li><b>ipconfig /all</b> (Windows) или <b>ip a</b> (Linux): IP, маска, шлюз, DNS, MAC.</li><li><b>ping адрес</b>: достижимость и задержка. <b>tracert / traceroute</b>: по каким роутерам идёт путь и где обрывается.</li><li><b>nslookup имя</b>: проверка DNS. <b>arp -a</b>: таблица соответствий IP и MAC.</li><li>Типичные причины: кабель, неверный IP или маска, нет шлюза, нет DNS, закрытый порт на файрволе, выключенная служба.</li><li>Подсказка по адресу: 169.254.x.x значит, что DHCP не ответил.</li></ul>`},
+ quiz:[
+  Q('Не горят индикаторы сетевой карты. Что проверить в первую очередь?','Кабель, порт, саму карту',['DNS-сервер','Порт 22','Скорость провайдера'],'Это физический уровень: сначала провода.'),
+  Q('Не подключается по SSH. Что проверить?','Включён ли SSH и не закрыт ли порт 22',['Сколько заряда осталось в телефоне','Скорость Wi-Fi','Только кабель'],'SSH использует порт 22.'),
+  Q('Ping по IP работает, а по имени сайта нет. Вероятная причина?','Не работает DNS',['Сломан кабель','Закрыт порт 22','Неправильная маска сети'],'Раз IP отвечает, связь есть. Не находится имя — проблема с DNS.'),
+  Q('Нет выхода в интернет. Что проверить?','Кабель или Wi-Fi, IP-адрес, шлюз, DNS',['Только пароль Wi-Fi','Только порт 80','Только длину кабеля'],'Идём по цепочке: физика, адрес, шлюз, имя.')]
+});
+
+/* ===== Движок ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const canSpeak=('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+const S={view:'lesson',i:0,step:0,auto:false,voice:false,done:{},tok:0,timer:null,wd:null,ex:null,key:''};
+try{S.done=JSON.parse(localStorage.getItem('net-done')||'{}')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('net-done',JSON.stringify(S.done))}catch(e){}};
+const ALLQ=SC.flatMap((s,i)=>s.quiz.map(q=>({...q,scene:i})));
+
+/* ---------- разметка ---------- */
+function quizHTML(list,exam){
+  return list.map(q=>{
+    const opts=shuffle(q.o.map((t,k)=>({t,ok:k===0})));
+    return `<div class="q"${exam?' data-exam="1"':''} data-why="${esc(q.why)}"><p class="qt">${esc(q.q)}</p><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o.ok?1:0}">${esc(o.t)}</button>`).join('')}</div><p class="why" hidden></p></div>`;
+  }).join('');
+}
+function toolHTML(kind){
+  if(kind==='subnet') return `<section class="sec"><h3>Практика: калькулятор подсети <span class="plus">+ доп.</span></h3>
+   <div class="calc"><div class="row"><div><label for="ip">IPv4-адрес</label><input id="ip" value="192.168.1.10" autocomplete="off" inputmode="decimal"></div><div><label for="pf">Префикс (/)</label><input id="pf" value="24" autocomplete="off" inputmode="numeric"></div></div><div id="subOut"></div></div>
+   <div class="calc" style="margin-top:12px"><label for="v6">Сократитель IPv6: вставь адрес в любом виде</label><input id="v6" value="2001:0db8:0000:0000:0000:ff00:0042:8329" autocomplete="off" style="margin-bottom:10px"><div id="v6Out"></div></div></section>`;
+  if(kind==='ports') return `<section class="sec"><h3>Практика: тренажёр портов <span class="plus">+ доп.</span></h3><div class="calc"><p id="ptQ" style="font-weight:600;margin:0 0 8px"></p><div class="opts" id="ptO"></div><p class="why" id="ptS"></p></div></section>`;
+  return '';
+}
+function sceneHTML(i){
+  const s=SC[i];
+  const intro=`<div class="intro" data-r="0,0"><span class="num">${String(i+1).padStart(2,'0')}</span><p>${s.hook}</p></div>`;
+  const abbr=s.abbr.map(k=>{const g=G[k];if(!g){console.warn('нет в глоссарии',k);return''}return `<div><b>${esc(g[0])}</b><em>${esc(g[1])}</em><p>${esc(g[2])}</p></div>`}).join('');
+  return `<article class="scene">
+  <div class="shead"><span class="k">Тема ${i+1} из ${SC.length}</span><h2>${s.t}</h2></div>
+  <div class="stage" id="stage">${intro}${s.vis}</div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="ctl">
+    <button class="btn" data-act="prev" id="bPrev">← Назад</button>
+    <div class="dots" id="dots">${s.steps.map((_,k)=>`<i data-go="${k}" title="Шаг ${k+1}"></i>`).join('')}</div>
+    <button class="btn pri" data-act="next" id="bNext">Дальше →</button>
+    <button class="btn" data-act="auto" id="bAuto" aria-pressed="false">▶ Авто</button>
+    ${canSpeak?'<button class="btn" data-act="voice" id="bVoice" aria-pressed="false">Озвучка</button>':''}
+  </div>
+  <section class="sec"><h3>Коротко для зачёта</h3><ul class="pts">${s.points.map(p=>`<li>${p}</li>`).join('')}</ul></section>
+  <section class="sec"><h3>Расшифровка аббревиатур</h3><div class="ab">${abbr}</div></section>
+  <section class="sec"><h3>${s.extra.t} <span class="plus">+ сверх конспекта</span></h3><div class="extra">${s.extra.html}</div></section>
+  ${s.tool?toolHTML(s.tool):''}
+  <section class="sec"><h3>Проверь себя</h3>${quizHTML(s.quiz)}</section>
+  <div class="nav2">${i>0?`<a class="btn" href="#s${i}">← ${SC[i-1].t}</a>`:'<span></span>'}${i<SC.length-1?`<a class="btn pri" href="#s${i+2}" style="text-decoration:none">${SC[i+1].t} →</a>`:`<a class="btn pri" href="#exam" style="text-decoration:none">К итоговой проверке →</a>`}</div>
+  </article>`;
+}
+function glRows(list){
+  return list.map(r=>`<div class="g"><div class="gk">${esc(r[0])}</div><div><b>${esc(r[1])}</b><p>${esc(r[2])}</p><a href="#s${r[3]}">Тема ${r[3]}: ${SC[r[3]-1].t}</a></div></div>`).join('')||'<p>Ничего не найдено.</p>';
+}
+function glossHTML(){
+  return `<div class="shead"><h2>Аббревиатуры и термины</h2><span class="k">${GL.length} записей</span></div><p>Что значит по-английски, что это и как работает. Запись открывает нужную тему.</p><input class="find" id="gfind" type="search" placeholder="Поиск: LAN, порт, шлюз, DHCP…" aria-label="Поиск по аббревиатурам" autocomplete="off"><div id="glist">${glRows(GL)}</div>`;
+}
+function examHome(){
+  const cheat=[
+   ['OSI снизу вверх','Ф-К-С-Т-С-П-П: Физический (биты), Канальный (кадры), Сетевой (пакеты), Транспортный (сегменты), Сеансовый, Представления, Прикладной (данные).'],
+   ['TCP/IP','4 уровня: Прикладной (5–7), Транспортный (4), Сетевой (3), Канальный (1–2).'],
+   ['Адреса','MAC 48 бит (hex), IPv4 32 бита (десятичный, 4 части), IPv6 128 бит (hex, 8 частей). /24 = 255.255.255.0.'],
+   ['IPv6 сокращение','Убрать нули в начале частей; подряд идущие нулевые части → :: (один раз).'],
+   ['Порты','53 DNS, 80 HTTP, 443 HTTPS, 22 SSH, 23 Telnet, 3389 RDP, 25 SMTP, 110 POP3, 143 IMAP, 20/21 FTP, 67/68 DHCP, 137–139 NetBIOS, 389 LDAP.'],
+   ['TCP и UDP','TCP: надёжно, по порядку, медленнее (сайты, почта, файлы). UDP: быстро, без гарантий (видео, игры).'],
+   ['Коллизии','CSMA/CD — провода, обнаружение. CSMA/CA — Wi-Fi, избегание, ACK. 802.3 Ethernet, 802.11 Wi-Fi.'],
+   ['Устройства','Hub рассылает всем. Switch — по MAC в нужный порт. Router соединяет сети (IP). AP — беспроводные устройства. PoE — питание по кабелю.'],
+   ['Медь','Cat5 100 Мбит/с/100 МГц; Cat5e 1 Гбит/с/100 МГц; Cat6 1 Гбит/с/250 МГц. T568A/B: зелёная и оранжевая пары меняются местами.'],
+   ['Оптоволокно','Слои: оболочка → упрочняющий → буфер → оболочка волокна → сердечник. Одномодовое: лазер, один луч. Многомодовое: светодиод, много лучей. ST, SC, LC.'],
+   ['Роутер','Режим → SSID → канал → безопасность → пароль. 2,4 ГГц дальше, 5 ГГц быстрее.'],
+   ['DHCP/DNS/ICMP','DHCP выдаёт IP (DORA), DNS имя→IP, ICMP служебные и ping. Link-local: 169.254.x.x / fe80.']];
+  return `<div class="shead"><h2>Итоговая проверка</h2><span class="k">${ALLQ.length} вопросов</span></div>
+  <section class="sec" style="margin-top:6px"><h3>План до зачёта</h3><ol class="plan">
+   <li>Пройди все темы в режиме «Авто» или по кнопке «Дальше». Это около 40–60 минут.</li>
+   <li>В каждой теме ответь на вопросы внизу. Сложные вернёшь позже.</li>
+   <li>Пройди итоговую проверку ниже целиком, потом только свои ошибки.</li>
+   <li>Выспись. Усталая голова путает порты и уровни хуже, чем недоученная тема. Утром пробеги шпаргалку и аббревиатуры.</li></ol></section>
+  <section class="sec"><h3>Шпаргалка: что выучить в первую очередь</h3><div class="cheat">${cheat.map(c=>`<div class="card"><b>${c[0]}</b><small style="color:var(--ink)">${c[1]}</small></div>`).join('')}</div></section>
+  <section class="sec"><h3>Тест по всем темам</h3><p>Вопросы вперемешку, ошибки покажу в конце со ссылками на темы.</p><button class="btn pri" data-act="exStart">Начать проверку</button></section>`;
+}
+function renderExamQ(){
+  const ex=S.ex;
+  if(ex.k>=ex.order.length){
+    const n=ex.order.length,ok=n-ex.wrong.length;
+    $('#app').innerHTML=`<div class="shead"><h2>Результат</h2></div><div class="score">${ok} из ${n}</div>
+     ${ex.wrong.length?`<h3>Над чем стоит поработать</h3>`+ex.wrong.map(q=>`<div class="q"><p class="qt">${esc(q.q)}</p><p style="margin:0"><b style="color:var(--ok)">Верно:</b> ${esc(q.o[0])}</p><p class="why">${esc(q.why)} <a href="#s${q.scene+1}">Тема ${q.scene+1}</a></p></div>`).join(''):'<p>Без ошибок. Теперь можно спокойно спать.</p>'}
+     <div class="ctl">${ex.wrong.length?'<button class="btn pri" data-act="exWrong">Пройти только ошибки</button>':''}<button class="btn" data-act="exStart">Заново все вопросы</button></div>`;
+    return;
+  }
+  const q=ex.order[ex.k];
+  $('#app').innerHTML=`<div class="shead"><h2>Проверка</h2><span class="k">Вопрос ${ex.k+1} из ${ex.order.length} · верно ${ex.score}</span></div><div class="prog"><i style="width:${ex.k/ex.order.length*100}%"></i></div>${quizHTML([q],true)}<div class="ctl"><button class="btn pri" data-act="exNext" id="exNext" hidden>Дальше →</button></div>`;
+}
+
+/* ---------- ход урока ---------- */
+function applyStep(){
+  const s=SC[S.i],st=S.step,stage=$('#stage'); if(!stage) return;
+  const last=s.steps.length-1;
+  $$('[data-from]',stage).forEach(e=>e.classList.toggle('on',st>=+e.dataset.from));
+  $$('[data-at]',stage).forEach(e=>e.classList.toggle('hl',e.dataset.at.split(' ').map(Number).includes(st)));
+  $$('[data-r]',stage).forEach(e=>{const [a,b]=e.dataset.r.split(',').map(Number);e.hidden=!(st>=a&&st<=b)});
+  $('#cap').textContent=s.steps[st];
+  $$('#dots i').forEach((d,k)=>{d.classList.toggle('on',k<=st);d.classList.toggle('cur',k===st)});
+  $('#bPrev').disabled=(S.i===0&&st===0);
+  $('#bNext').textContent=st<last?'Дальше →':(S.i<SC.length-1?'Следующая тема →':'К проверке →');
+  const f=(S.i+(last?st/last:0))/SC.length; $('#barFill').style.width=(f*100)+'%';
+  if(st===last&&!S.done[s.id]){S.done[s.id]=1;saveDone();buildToc()}
+}
+function setStep(k,fromAuto){
+  S.step=k; applyStep();
+  if(S.auto) tick(); else if(S.voice) speak(SC[S.i].steps[S.step]);
+}
+function gotoScene(i,step){
+  S.i=i;S.step=step||0;
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){try{location.hash='s'+(i+1)}catch(_){}}
+  S.key='';route(true);
+}
+function next(){
+  const last=SC[S.i].steps.length-1;
+  if(S.step<last) setStep(S.step+1);
+  else if(S.i<SC.length-1) gotoScene(S.i+1);
+  else { S.auto=false; stopSpeech(); const b=$('#bAuto'); if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Авто'} location.hash='exam'; }
+}
+function prev(){
+  if(S.step>0) setStep(S.step-1);
+  else if(S.i>0) gotoScene(S.i-1);
+}
+function speak(t,cb){
+  if(!canSpeak){cb&&cb();return}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t); u.lang='ru-RU';
+    const v=(speechSynthesis.getVoices()||[]).find(v=>/^ru/i.test(v.lang)); if(v)u.voice=v;
+    u.onend=()=>cb&&cb(); u.onerror=()=>cb&&cb();
+    speechSynthesis.speak(u);
+  }catch(e){cb&&cb()}
+}
+function stopSpeech(){try{canSpeak&&speechSynthesis.cancel()}catch(e){}}
+function tick(){
+  clearTimeout(S.timer);clearTimeout(S.wd);
+  const my=++S.tok; if(!S.auto) return;
+  const text=SC[S.i].steps[S.step]; let fired=false;
+  const go=()=>{ if(fired||my!==S.tok) return; fired=true; clearTimeout(S.wd);
+    S.timer=setTimeout(()=>{ if(my===S.tok&&S.auto) next() },700) };
+  if(S.voice&&canSpeak){ speak(text,go); S.wd=setTimeout(go,text.length*130+6000) }
+  else S.wd=setTimeout(go,Math.max(4200,text.length*70));
+}
+function setAuto(on){
+  S.auto=on; ++S.tok; clearTimeout(S.timer);clearTimeout(S.wd);
+  const b=$('#bAuto'); if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'❚❚ Пауза':'▶ Авто'}
+  if(on) tick(); else stopSpeech();
+}
+
+/* ---------- маршрутизация и экран ---------- */
+function buildToc(){
+  $('#toc').innerHTML=SC.map((s,i)=>`<a href="#s${i+1}" class="${S.view==='lesson'&&i===S.i?'cur':''} ${S.done[s.id]?'done':''}"><span>${String(i+1).padStart(2,'0')}</span>${s.t}</a>`).join('');
+}
+function route(force){
+  const h=location.hash.slice(1);
+  let view='lesson',i=S.i;
+  if(h==='glossary') view='gloss'; else if(h==='exam') view='exam';
+  else{const m=/^s(\d+)$/.exec(h); if(m) i=Math.min(Math.max(+m[1]-1,0),SC.length-1)}
+  const key=view+':'+i;
+  if(!force&&key===S.key) return;
+  if(view==='lesson'&&i!==S.i) S.step=0;
+  S.view=view;S.i=i;S.key=key;
+  render();
+}
+function render(){
+  stopSpeech();clearTimeout(S.timer);clearTimeout(S.wd);++S.tok;
+  const app=$('#app');
+  $$('#tabs .tab').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===S.view)));
+  $('#toc').hidden=true;$('#btnToc').setAttribute('aria-expanded','false');
+  buildToc();
+  if(S.view==='lesson'){
+    app.innerHTML=sceneHTML(S.i); applyStep(); initTools();
+    $('#crumb').textContent=`Тема ${S.i+1} из ${SC.length}`;
+    if(S.auto){setAuto(true)} else if(S.voice){const b=$('#bVoice');if(b)b.setAttribute('aria-pressed','true')}
+    if(S.voice){const b=$('#bVoice');if(b)b.setAttribute('aria-pressed','true')}
+  }else if(S.view==='gloss'){
+    app.innerHTML=glossHTML(); $('#crumb').textContent='Аббревиатуры';
+    $('#barFill').style.width=(Object.keys(S.done).length/SC.length*100)+'%';
+  }else{
+    app.innerHTML=examHome(); $('#crumb').textContent='Проверка';
+    $('#barFill').style.width=(Object.keys(S.done).length/SC.length*100)+'%';
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---------- практика ---------- */
+const dot=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+function subnet(ipStr,p){
+  const parts=ipStr.trim().split('.');
+  if(parts.length!==4||parts.some(x=>!/^\d{1,3}$/.test(x)||+x>255)) return null;
+  if(!/^\d{1,2}$/.test(String(p).trim())||+p>32) return null; p=+p;
+  const ip=((+parts[0]<<24)>>>0)+(+parts[1]<<16)+(+parts[2]<<8)+(+parts[3]);
+  const mask=p===0?0:((0xFFFFFFFF<<(32-p))>>>0);
+  const net=(ip&mask)>>>0, bc=(net|((~mask)>>>0))>>>0;
+  const hosts=p>=31?(p===32?1:2):Math.pow(2,32-p)-2;
+  const a=+parts[0],b=+parts[1];
+  const kind=a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)?'частный (private)':a===127?'loopback (я сам)':(a===169&&b===254)?'link-local (DHCP не ответил)':a>=224?'multicast/служебный':'публичный';
+  return {ip,mask,net,bc,hosts,p,first:p<=30?net+1:net,last:p<=30?bc-1:bc,kind};
+}
+function bitsHTML(n,p){let s='';const b=n.toString(2).padStart(32,'0');for(let k=0;k<32;k++){if(k&&k%8===0)s+='<span style="width:6px;display:inline-block"></span>';s+=`<span class="bb ${k<p?'n':'h'}">${b[k]}</span>`}return `<div class="bits" style="gap:0">${s}</div>`}
+function updSubnet(){
+  const o=$('#subOut'); if(!o) return;
+  const r=subnet($('#ip').value,$('#pf').value);
+  if(!r){o.innerHTML='<p class="err">Введи адрес вида 192.168.1.10 и префикс от 0 до 32.</p>';return}
+  o.innerHTML=`<dl><dt>Маска</dt><dd>${dot(r.mask)} (/${r.p})</dd><dt>Адрес сети</dt><dd>${dot(r.net)}</dd><dt>Широковещательный</dt><dd>${dot(r.bc)}</dd><dt>Диапазон устройств</dt><dd>${dot(r.first)} – ${dot(r.last)}</dd><dt>Устройств в сети</dt><dd>${r.hosts}</dd><dt>Тип адреса</dt><dd>${r.kind}</dd></dl>
+   <div class="legend"><span><i style="background:var(--c-bl)"></i>часть «сеть»</span><span><i style="background:var(--c-or)"></i>часть «устройство»</span></div>${bitsHTML(r.ip,r.p)}`;
+}
+function v6expand(s){
+  s=s.trim().toLowerCase(); if(!s||!/^[0-9a-f:]+$/.test(s)) return null;
+  const d=s.split('::'); if(d.length>2) return null;
+  const head=d[0]?d[0].split(':'):[], tail=d.length===2&&d[1]?d[1].split(':'):[];
+  let g;
+  if(d.length===2){const miss=8-head.length-tail.length; if(miss<1) return null; g=[...head,...Array(miss).fill('0'),...tail]}
+  else{g=head; if(g.length!==8) return null}
+  if(g.some(x=>!/^[0-9a-f]{1,4}$/.test(x))) return null;
+  return g.map(x=>x.padStart(4,'0'));
+}
+function v6compress(g){
+  const t=g.map(x=>x.replace(/^0+(?=.)/,''));
+  let best=-1,bl=0;
+  for(let i=0;i<8;){ if(t[i]==='0'){let j=i;while(j<8&&t[j]==='0')j++;if(j-i>bl){bl=j-i;best=i}i=j}else i++ }
+  if(bl<2) return {s1:t.join(':'),s2:t.join(':'),full:g.join(':')};
+  return {s1:t.join(':'),s2:t.slice(0,best).join(':')+'::'+t.slice(best+bl).join(':'),full:g.join(':')};
+}
+function updV6(){
+  const o=$('#v6Out'); if(!o) return;
+  const g=v6expand($('#v6').value);
+  if(!g){o.innerHTML='<p class="err">Нужно 8 групп по 1–4 hex-цифры (0–9, a–f), можно с одним ::</p>';return}
+  const r=v6compress(g);
+  o.innerHTML=`<dl><dt>Полная запись</dt><dd>${r.full}</dd><dt>Без ведущих нулей</dt><dd>${r.s1}</dd><dt>Сокращённо</dt><dd><b>${r.s2}</b></dd></dl>`;
+}
+let ptQ=null,ptStreak=0;
+function ptNext(){
+  const q=$('#ptQ'); if(!q) return;
+  const t=PORTS[Math.floor(Math.random()*PORTS.length)];
+  const byPort=Math.random()<.5;
+  const others=shuffle(PORTS.filter(x=>x!==t)).slice(0,3);
+  const pick=x=>byPort?String(x[1]):x[0];
+  ptQ={ok:pick(t)};
+  q.textContent=byPort?`Какой порт у ${t[0]}?`:`Какой протокол использует порт ${t[1]}?`;
+  $('#ptO').innerHTML=shuffle([t,...others]).map(x=>`<button class="opt popt" data-v="${esc(pick(x))}">${esc(pick(x))}</button>`).join('');
+  $('#ptS').textContent=ptStreak?`Верных подряд: ${ptStreak}`:'';
+}
+function initTools(){updSubnet();updV6();ptNext()}
+
+/* ---------- события ---------- */
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  const opt=t.closest('.opt');
+  if(opt&&opt.closest('.q')&&!opt.classList.contains('popt')){
+    const q=opt.closest('.q'); if(q.dataset.done) return; q.dataset.done='1';
+    const ok=opt.dataset.ok==='1';
+    $$('.opt',q).forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok')});
+    if(!ok) opt.classList.add('bad');
+    const w=$('.why',q); w.hidden=false; w.textContent=(ok?'Верно. ':'Неверно. ')+q.dataset.why;
+    if(q.dataset.exam){const ex=S.ex; if(ok)ex.score++; else ex.wrong.push(ex.order[ex.k]); $('#exNext').hidden=false; $('#exNext').textContent=ex.k+1>=ex.order.length?'Результат →':'Дальше →'}
+    return;
+  }
+  const po=t.closest('.popt');
+  if(po){ const ok=po.dataset.v===ptQ.ok; ptStreak=ok?ptStreak+1:0;
+    $$('.popt').forEach(b=>{b.disabled=true;if(b.dataset.v===ptQ.ok)b.classList.add('ok')}); if(!ok)po.classList.add('bad');
+    $('#ptS').textContent=ok?`Верно. Подряд: ${ptStreak}`:'Неверно, правильный ответ подсвечен.';
+    setTimeout(ptNext,1100); return }
+  const d=t.closest('#dots i'); if(d){setStep(+d.dataset.go);return}
+  if(t.closest('#btnToc')){const h=$('#toc').hidden;$('#toc').hidden=!h;$('#btnToc').setAttribute('aria-expanded',String(h));return}
+  if(t.closest('#toc a')){$('#toc').hidden=true;return}
+  const tab=t.closest('#tabs .tab'); if(tab){const v=tab.dataset.view;location.hash=v==='lesson'?'s'+(S.i+1):v;return}
+  const a=t.closest('[data-act]'); if(!a) return;
+  switch(a.dataset.act){
+    case'next':next();break; case'prev':prev();break;
+    case'auto':setAuto(!S.auto);break;
+    case'voice':S.voice=!S.voice;a.setAttribute('aria-pressed',S.voice);if(S.voice){if(S.auto)tick();else speak(SC[S.i].steps[S.step])}else{stopSpeech();if(S.auto)tick()}break;
+    case'exStart':S.ex={order:shuffle(ALLQ),k:0,score:0,wrong:[]};renderExamQ();window.scrollTo(0,0);break;
+    case'exWrong':S.ex={order:shuffle(S.ex.wrong),k:0,score:0,wrong:[]};renderExamQ();window.scrollTo(0,0);break;
+    case'exNext':S.ex.k++;renderExamQ();window.scrollTo(0,0);break;
+  }
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='ip'||id==='pf') updSubnet(); else if(id==='v6') updV6();
+  else if(id==='gfind'){const q=e.target.value.trim().toLowerCase();$('#glist').innerHTML=glRows(GL.filter(r=>(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(q)))}
+});
+document.addEventListener('keydown',e=>{
+  if(S.view!=='lesson'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(e.key==='ArrowRight'){e.preventDefault();next()} else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+});
+window.addEventListener('hashchange',()=>route());
+window.addEventListener('pagehide',stopSpeech);
+route(true);
+</script>
+
+</body></html>
